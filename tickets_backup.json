@@ -1,0 +1,404 @@
+{
+  "tickets": [
+    {
+      "ticketId": "CPN-999999",
+      "movieId": "m1",
+      "movieTitle": "The Odyssey",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "08:00 PM",
+      "seats": [
+        "A1",
+        "A2"
+      ],
+      "totalPrice": 900,
+      "paymentMethod": "esewa",
+      "userEmail": "surajdhital@gmail.com",
+      "userName": "suraj",
+      "createdAt": "2026-08-25T11:25:13.315Z"
+    },
+    {
+      "ticketId": "CPN-121299",
+      "movieId": "m3",
+      "movieTitle": "Gauthali",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "01:30 PM",
+      "seats": [
+        "G7",
+        "H7"
+      ],
+      "totalPrice": 2260,
+      "paymentMethod": "esewa",
+      "userEmail": "surajdhital@gmail.com",
+      "userName": "suraj",
+      "createdAt": "2026-08-26T15:17:27.080Z"
+    },
+    {
+      "ticketId": "CPN-171195",
+      "movieId": "m1",
+      "movieTitle": "The Odyssey",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "01:30 PM",
+      "seats": [
+        "H11",
+        "H10"
+      ],
+      "totalPrice": 2260,
+      "paymentMethod": "esewa",
+      "userEmail": "surajdhital@gmail.com",
+      "userName": "suraj",
+      "createdAt": "2026-08-26T15:17:46.497Z"
+    },
+    {
+      "ticketId": "CPN-337253",
+      "movieId": "m1",
+      "movieTitle": "The Odyssey",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "11:15 PM",
+      "seats": [
+        "H10"
+      ],
+      "totalPrice": 1130,
+      "paymentMethod": "esewa",
+      "userEmail": "surajdhital@gmail.com",
+      "userName": "suraj",
+      "createdAt": "2026-08-26T15:39:29.647Z"
+    },
+    {
+      "ticketId": "CPN-952187",
+      "movieId": "m1",
+      "movieTitle": "The Odyssey",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "08:00 PM",
+      "seats": [
+        "H11"
+      ],
+      "totalPrice": 1130,
+      "paymentMethod": "esewa",
+      "userEmail": "surajdhital@gmail.com",
+      "userName": "suraj",
+      "createdAt": "2026-08-26T15:47:12.963Z"
+    },
+    {
+      "ticketId": "CPN-126829",
+      "movieId": "m1",
+      "movieTitle": "The Odyssey",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "11:15 PM",
+      "seats": [
+        "H11",
+        "H8"
+      ],
+      "totalPrice": 2260,
+      "paymentMethod": "esewa",
+      "userEmail": "surajdhital@gmail.com",
+      "userName": "suraj",
+      "createdAt": "2026-08-26T15:47:26.647Z"
+    },
+    {
+      "ticketId": "CPN-427121",
+      "movieId": "m1",
+      "movieTitle": "The Odyssey",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "08:00 PM",
+      "seats": [
+        "H12"
+      ],
+      "totalPrice": 1130,
+      "paymentMethod": "esewa",
+      "userEmail": "surajdhital@gmail.com",
+      "userName": "suraj",
+      "createdAt": "2026-08-26T15:49:29.396Z"
+    },
+    {
+      "ticketId": "CPN-330154",
+      "movieId": "m1",
+      "movieTitle": "The Odyssey",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "08:00 PM",
+      "seats": [
+        "G7",
+        "G6"
+      ],
+      "totalPrice": 2260,
+      "paymentMethod": "esewa",
+      "userEmail": "surajdhital@gmail.com",
+      "userName": "suraj",
+      "createdAt": "2026-08-26T15:50:02.263Z"
+    },
+    {
+      "ticketId": "TEST-FIX-001",
+      "movieId": "m1",
+      "movieTitle": "The Odyssey",
+      "hall": "QFX Jhallari, Kathmandu",
+      "slot": "06:15 PM",
+      "seats": [
+        "A5"
+      ],
+      "totalPrice": 450,
+      "paymentMethod": "esewa",
+      "userEmail": "test@test.com",
+      "userName": "Test User",
+      "createdAt": "2026-08-26T15:53:16.816Z"
+    },
+    {
+      "ticketId": "CPN-213967",
+      "movieId": "m1",
+      "movieTitle": "The Odyssey",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "04:45 PM",
+      "seats": [
+        "H7",
+        "H8"
+      ],
+      "totalPrice": 2260,
+      "paymentMethod": "esewa",
+      "userEmail": "surajdhital@gmail.com",
+      "userName": "suraj",
+      "createdAt": "2026-08-26T15:55:36.495Z"
+    },
+    {
+      "ticketId": "CPN-425493",
+      "movieId": "m9",
+      "movieTitle": "Awarapan 2",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "08:00 PM",
+      "seats": [
+        "H10"
+      ],
+      "totalPrice": 1130,
+      "paymentMethod": "esewa",
+      "userEmail": "admin@cinepremium.com",
+      "userName": "Administrator",
+      "createdAt": "2026-08-27T16:06:35.317Z"
+    },
+    {
+      "ticketId": "CPN-406194",
+      "movieId": "m2",
+      "movieTitle": "MASTERNI",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "10:00 AM",
+      "seats": [
+        "H7",
+        "H8"
+      ],
+      "totalPrice": 2260,
+      "paymentMethod": "esewa",
+      "userEmail": "admin@cinepremium.com",
+      "userName": "Administrator",
+      "createdAt": "2026-08-27T16:18:52.937Z"
+    },
+    {
+      "ticketId": "CPN-690575",
+      "movieId": "m2",
+      "movieTitle": "MASTERNI",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "10:00 AM",
+      "seats": [
+        "H6",
+        "H5"
+      ],
+      "totalPrice": 2260,
+      "paymentMethod": "esewa",
+      "userEmail": "admin@cinepremium.com",
+      "userName": "Administrator",
+      "createdAt": "2026-08-27T16:19:39.554Z"
+    },
+    {
+      "ticketId": "CPN-658056",
+      "movieId": "m8",
+      "movieTitle": "Insidious: Out of the Further",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "01:30 PM",
+      "seats": [
+        "G6",
+        "G7"
+      ],
+      "totalPrice": 2260,
+      "paymentMethod": "esewa",
+      "userEmail": "dilasha@gmail.com",
+      "userName": "Dilasha Deshar",
+      "createdAt": "2026-09-03T03:52:39.074Z"
+    },
+    {
+      "ticketId": "CPN-748881",
+      "movieId": "m2",
+      "movieTitle": "MASTERNI",
+      "hall": "QFX Chhaya Center, Thamel",
+      "slot": "10:00 AM",
+      "seats": [
+        "E6",
+        "E7"
+      ],
+      "totalPrice": 1582,
+      "paymentMethod": "card",
+      "userEmail": "dilasha@gmail.com",
+      "userName": "Dilasha Deshar",
+      "createdAt": "2026-09-03T03:57:01.169Z"
+    }
+  ],
+  "occupied_seats": {
+    "QFX_Chhaya_Center_Thamel_m1_08:00_PM": [
+      "A1",
+      "A2",
+      "H11",
+      "H12",
+      "G7",
+      "G6"
+    ],
+    "QFX_Chhaya_Center_Thamel_m3_01:30_PM": [
+      "G7",
+      "H7"
+    ],
+    "QFX_Chhaya_Center_Thamel_m1_01:30_PM": [
+      "H11",
+      "H10"
+    ],
+    "QFX_Chhaya_Center_Thamel_m1_11:15_PM": [
+      "H10",
+      "H11",
+      "H8"
+    ],
+    "QFX_Jhallari_Kathmandu_m1_06:15_PM": [
+      "A5"
+    ],
+    "QFX_Chhaya_Center_Thamel_m1_04:45_PM": [
+      "H7",
+      "H8"
+    ],
+    "QFX_Chhaya_Center_Thamel_m2_01:30_PM": [],
+    "QFX_Chhaya_Center_Thamel_m9_08:00_PM": [
+      "H10"
+    ],
+    "QFX_Chhaya_Center_Thamel_m2_10:00_AM": [
+      "H7",
+      "H8",
+      "H6",
+      "H5",
+      "E6",
+      "E7"
+    ],
+    "QFX_Chhaya_Center_Thamel_m8_01:30_PM": [
+      "G6",
+      "G7"
+    ]
+  },
+  "movies": [
+    {
+      "id": "m1",
+      "title": "The Odyssey",
+      "genre": "Epic Action • Fantasy • Mythology",
+      "rating": 9.4,
+      "duration": 165,
+      "language": "English (IMAX Laser 70mm / Dolby Atmos)",
+      "image": "https://image.tmdb.org/t/p/w780/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/RMXG8myu1aGlNUsRjtxzmpdMK0.jpg",
+      "description": "Directed by Christopher Nolan starring Matt Damon, Anne Hathaway, and Tom Holland, adapting Homer's ancient Greek epic as Odysseus embarks on a perilous voyage across mythical realms.",
+      "gradient": "from-blue-600/30 to-slate-950/90",
+      "trailer": "Mzw2ttJD2qQ"
+    },
+    {
+      "id": "m2",
+      "title": "MASTERNI",
+      "genre": "Crime Thriller • Murder Mystery • Social Drama",
+      "rating": 9,
+      "duration": 135,
+      "language": "Nepali (2D)",
+      "image": "https://english.artistkhabar.com/wp-content/uploads/2026/07/10X20.jpg-1.jpeg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/1bz0qmZWi1qx48OV9Cvv6wku8mi.jpg",
+      "description": "A high-tension investigative crime mystery produced by Ayanka Films starring Priyanka Karki, Aaryan Sigdel, and Saroj Khanal uncovering deep institutional secrets in Nepal.",
+      "gradient": "from-purple-600/30 to-slate-950/90",
+      "trailer": "N73HSeCWNEY"
+    },
+    {
+      "id": "m3",
+      "title": "Gauthali",
+      "genre": "Social Drama • Family • Resilience",
+      "rating": 9.2,
+      "duration": 120,
+      "language": "Nepali (2D)",
+      "image": "https://npcdn.ratopati.com/media/news/gauthali_5z86f1L2Sw.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/7OPeyux2cEmY9fyxwSliGgavzvC.jpg",
+      "description": "Directed by Kapil Rijal and written by Dr. Bhola Rijal, starring Arun Chhetri, Simran Khadka, and Madan Krishna Shrestha, capturing a young woman's heroic struggle for education and dignity.",
+      "gradient": "from-amber-600/30 to-slate-950/90",
+      "trailer": "M_m79wmYX6w"
+    },
+    {
+      "id": "m4",
+      "title": "Spider-Man: Brand New Day",
+      "genre": "Superhero Action • Sci-Fi • Adventure",
+      "rating": 9.1,
+      "duration": 138,
+      "language": "English (IMAX 3D / Dolby Atmos)",
+      "image": "https://image.tmdb.org/t/p/w780/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/7iwUUcKURMT7aKfCwMy6YnGtchD.jpg",
+      "description": "Peter Parker navigates a turbulent fresh chapter defending New York City, confronting sinister underground forces in an action-packed spectacle.",
+      "gradient": "from-red-600/30 to-slate-950/90",
+      "trailer": "fbeZ0zKnL5A"
+    },
+    {
+      "id": "m5",
+      "title": "The End of Oak Street",
+      "genre": "Sci-Fi • Prehistoric Survival • Thriller",
+      "rating": 8.9,
+      "duration": 125,
+      "language": "English (2D / Dolby Atmos)",
+      "image": "https://image.tmdb.org/t/p/w780/fYXqpgPmHMphSF2W30GbTeJVIa5.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/b9q9VmbXDvJmTziRqkwdEmFdwhr.jpg",
+      "description": "Directed by David Robert Mitchell starring Anne Hathaway and Ewan McGregor, where an entire 1982 suburban neighborhood is mysteriously transported back into the prehistoric age of dinosaurs.",
+      "gradient": "from-emerald-600/30 to-slate-950/90",
+      "trailer": "3oB9AxspVow"
+    },
+    {
+      "id": "m6",
+      "title": "Lajjawati",
+      "genre": "Social Drama • Romance • Community Struggle",
+      "rating": 8.8,
+      "duration": 132,
+      "language": "Nepali (2D)",
+      "image": "https://english.artistkhabar.com/wp-content/uploads/2026/06/lajjawoti-poster-1-scaled.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/7KjX6OfWa4URjmEEmxXZjRJdKQi.jpg",
+      "description": "Written and directed by Raj Bahadur Sane starring Mukun Bhusal and Januka Bishowkarma, telling the heart-rending love story and community struggles of a young woman returning to Nepal.",
+      "gradient": "from-pink-600/30 to-slate-950/90",
+      "trailer": "L5sMo9EygmI"
+    },
+    {
+      "id": "m7",
+      "title": "Batwara 1947",
+      "genre": "Period Epic • Historical Drama • Action",
+      "rating": 9,
+      "duration": 156,
+      "language": "Hindi (2D / Dolby Atmos)",
+      "image": "https://image.tmdb.org/t/p/w780/n66Q78zJcx5lL5HGRZPUpHxcsG6.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/dYK1TgeitMmRU8Bki3Z75QHS195.jpg",
+      "description": "Directed by Rajkumar Santoshi and produced by Aamir Khan starring Sunny Deol, Preity Zinta, and Shabana Azmi, set against the historic partition with music composed by A.R. Rahman.",
+      "gradient": "from-yellow-700/30 to-slate-950/90",
+      "trailer": "oRsAMzfvVGk"
+    },
+    {
+      "id": "m8",
+      "title": "Insidious: Out of the Further",
+      "genre": "Horror • Supernatural Thriller • Mystery",
+      "rating": 8.7,
+      "duration": 115,
+      "language": "Foreign (IMAX 3D / Dolby Atmos)",
+      "image": "https://image.tmdb.org/t/p/w780/4tTrW9dXCByS5wt2pXVWb58zNjz.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/hD8y787ciNWQ2bn396YrSsOIzdN.jpg",
+      "description": "Paranormal investigators and tormented families venture deeper into the terrifying red-door astral realm to confront ancient malevolent spirits lurking beyond The Further.",
+      "gradient": "from-red-900/40 to-slate-950/90",
+      "trailer": "jxU8FU3o75A"
+    },
+    {
+      "id": "m9",
+      "title": "Awarapan 2",
+      "genre": "Action Thriller • Crime • Romance",
+      "rating": 8.9,
+      "duration": 140,
+      "language": "Hindi (2D / Dolby Atmos)",
+      "image": "https://image.tmdb.org/t/p/w780/lD3J6zTbWkVtPYuSUuuBwpuKMCO.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/pB07wBXAUm9J3l8hjzJ9oj4S084.jpg",
+      "description": "Emraan Hashmi returns as Shivam Pandit in this intense emotional action thriller directed by Nitin Kakkar, battling ruthless crime syndicates on an uncompromising crusade for redemption.",
+      "gradient": "from-orange-600/30 to-slate-950/90",
+      "trailer": "1ya87ENCRj0"
+    }
+  ]
+}

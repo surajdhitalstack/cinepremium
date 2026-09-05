@@ -1,0 +1,589 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-brutalist-yellow: #FFE600;
+  --color-brutalist-red: #FF0000;
+  --color-brutalist-cyan: #00F0FF;
+  --color-brutalist-green: #00E676;
+  --color-brutalist-bg: #F4F0EA;
+  --color-brutalist-card: #FFFFFF;
+}
+
+/* Brutalist Core Component Utility Classes */
+.brutalist-card {
+  border: 4px solid #000000;
+  background-color: #ffffff;
+  box-shadow: 8px 8px 0 #000000;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.brutalist-card-lg {
+  border: 4px solid #000000;
+  background-color: #ffffff;
+  box-shadow: 10px 10px 0 #000000;
+}
+
+.brutalist-card-yellow {
+  border: 4px solid #000000;
+  background-color: #FFE600;
+  box-shadow: 8px 8px 0 #000000;
+}
+
+.brutalist-card-black {
+  border: 4px solid #000000;
+  background-color: #000000;
+  color: #ffffff;
+  box-shadow: 8px 8px 0 #FFE600;
+}
+
+/* Brutalist Buttons with Fluid Glass Optical Refraction */
+.brutalist-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 3px solid #000000;
+  background-color: #ffffff;
+  color: #000000;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s ease;
+  box-shadow: 4px 4px 0 #000000;
+  cursor: pointer;
+  user-select: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Fluid Glass Specular Sheen & Prismatic Layer */
+.brutalist-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 25%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 230, 0, 0.25) 60%,
+    rgba(0, 240, 255, 0.2) 75%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.brutalist-btn:hover:not(:disabled)::before {
+  transform: skewX(-20deg) translateX(100%);
+}
+
+/* Inner Glass Refraction Edge */
+.brutalist-btn::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.brutalist-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000000;
+}
+
+.brutalist-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #000000;
+}
+
+.brutalist-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+/* Fluid Glass Card and Elements */
+.fluid-glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  position: relative;
+}
+
+.fluid-glass-panel-dark {
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0 #FFE600;
+  position: relative;
+}
+
+/* Button color styles */
+.brutalist-btn-yellow {
+  background-color: #FFE600;
+  color: #000000;
+}
+.brutalist-btn-yellow:hover:not(:disabled) {
+  background-color: #FFF066;
+}
+
+.brutalist-btn-black {
+  background-color: #000000;
+  color: #ffffff;
+}
+.brutalist-btn-black:hover:not(:disabled) {
+  background-color: #1a1a1a;
+  color: #FFE600;
+}
+
+.brutalist-btn-red {
+  background-color: #FF0000;
+  color: #ffffff;
+}
+.brutalist-btn-red:hover:not(:disabled) {
+  background-color: #FF3333;
+}
+
+.brutalist-btn-cyan {
+  background-color: #00F0FF;
+  color: #000000;
+}
+.brutalist-btn-cyan:hover:not(:disabled) {
+  background-color: #66F7FF;
+}
+
+.brutalist-btn-green {
+  background-color: #00E676;
+  color: #000000;
+}
+.brutalist-btn-green:hover:not(:disabled) {
+  background-color: #33FF85;
+}
+
+/* Brutalist Badges & Tags */
+.brutalist-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 2px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  line-height: 1;
+  padding: 0.35rem 0.65rem;
+}
+
+.brutalist-tag-yellow {
+  background-color: #FFE600;
+  color: #000000;
+}
+
+.brutalist-tag-black {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.brutalist-tag-red {
+  background-color: #FF0000;
+  color: #ffffff;
+}
+
+.brutalist-tag-cyan {
+  background-color: #00F0FF;
+  color: #000000;
+}
+
+/* Brutalist Inputs */
+.brutalist-input {
+  border: 3px solid #000000;
+  background-color: #ffffff;
+  color: #000000;
+  font-weight: 700;
+  padding: 0.625rem 0.875rem;
+  box-shadow: 4px 4px 0 #000000;
+  outline: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.brutalist-input:focus {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000000;
+  background-color: #FFFDF0;
+}
+
+/* Marquee / Ticker animation */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Halftone / Dot Grid background */
+.brutalist-dots-bg {
+  background-color: #F4F0EA;
+  background-image: radial-gradient(#000000 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Body global setup */
+body {
+  background-color: #F4F0EA;
+  color: #000000;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Custom selection */
+::selection {
+  background-color: #FFE600;
+  color: #000000;
+}
+
+/* Brutalist Stark Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #E5E0D5;
+  border-left: 2px solid #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFE600;
+  border: 2px solid #000000;
+  box-shadow: inset 1px 1px 0 #ffffff;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #000000;
+}
+
+/* ==========================================================================
+   Uiverse Holographic Perforated Ticket Styles (by dexter-st)
+   ========================================================================== */
+.uiverse-ticket-card {
+  --width: 270px;
+  --height: 480px;
+  --perforation-size: 14px;
+  --cutouts-adjust: 105px;
+
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.75rem;
+  grid-template-areas:
+    "header"
+    "body"
+    "footer";
+
+  width: var(--width);
+  height: var(--height);
+  padding: var(--perforation-size) 0;
+
+  font-family: var(--font-sans), sans-serif;
+  user-select: none;
+  overflow: hidden;
+
+  filter: drop-shadow(0 2px 1px #00000025) drop-shadow(0 4px 3px #00000025)
+    drop-shadow(0 10px 9px #00000025) drop-shadow(0 20px 20px #00000025)
+    drop-shadow(0 40px 40px #00000025);
+  animation: uiverse-ticket-hover 4s ease infinite;
+  will-change: transform, filter;
+  border-radius: 12px;
+}
+
+@keyframes uiverse-ticket-hover {
+  0%, 100% {
+    filter: drop-shadow(0 4px 6px #00000030) drop-shadow(0 10px 15px #00000025)
+      drop-shadow(0 20px 25px #00000020);
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    filter: drop-shadow(0 8px 12px #00000020) drop-shadow(0 18px 24px #00000015)
+      drop-shadow(0 35px 35px #00000015);
+    transform: translateY(-8px) scale(1.02) rotate(-0.5deg);
+  }
+}
+
+.uiverse-ticket-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.uiverse-ticket-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: #fff;
+  filter: url(#bump);
+  mask:
+    /* top perforations */
+    radial-gradient(
+      circle at 50% 0,
+      #fff0 calc(var(--perforation-size) - 5px),
+      #000 calc(var(--perforation-size) - 4px)
+    ),
+    /* bottom perforations */
+    radial-gradient(
+      circle at 50% 100%,
+      #fff0 calc(var(--perforation-size) - 5px),
+      #000 calc(var(--perforation-size) - 4px)
+    ),
+    /* left notch */
+    radial-gradient(circle 10px at left center, #000 98%, #0000 100%),
+    /* right notch */
+    radial-gradient(circle 10px at right center, #000 98%, #0000 100%),
+    /* cut perforation */
+    repeating-linear-gradient(
+      90deg,
+      #000 10px,
+      #000 15px,
+      #0000 16px,
+      #0000 24px
+    );
+
+  -webkit-mask:
+    radial-gradient(
+      circle at 50% 0,
+      #fff0 calc(var(--perforation-size) - 5px),
+      #000 calc(var(--perforation-size) - 4px)
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      #fff0 calc(var(--perforation-size) - 5px),
+      #000 calc(var(--perforation-size) - 4px)
+    ),
+    radial-gradient(circle 10px at left center, #000 98%, #0000 100%),
+    radial-gradient(circle 10px at right center, #000 98%, #0000 100%),
+    repeating-linear-gradient(
+      90deg,
+      #000 10px,
+      #000 15px,
+      #0000 16px,
+      #0000 24px
+    );
+
+  mask-repeat: repeat-x, repeat-x, no-repeat, no-repeat, repeat-x;
+  -webkit-mask-repeat: repeat-x, repeat-x, no-repeat, no-repeat, repeat-x;
+
+  mask-size:
+    calc(var(--perforation-size) * 2) 100%,
+    calc(var(--perforation-size) * 2) 100%,
+    20px 20px,
+    20px 20px,
+    12px 2px;
+  -webkit-mask-size:
+    calc(var(--perforation-size) * 2) 100%,
+    calc(var(--perforation-size) * 2) 100%,
+    20px 20px,
+    20px 20px,
+    12px 2px;
+
+  mask-position:
+    calc(0.5 * var(--perforation-size)) top,
+    calc(0.5 * var(--perforation-size)) bottom,
+    left var(--cutouts-adjust),
+    right var(--cutouts-adjust),
+    0 calc(var(--cutouts-adjust) + 9px);
+  -webkit-mask-position:
+    calc(0.5 * var(--perforation-size)) top,
+    calc(0.5 * var(--perforation-size)) bottom,
+    left var(--cutouts-adjust),
+    right var(--cutouts-adjust),
+    0 calc(var(--cutouts-adjust) + 9px);
+
+  mask-composite: intersect, exclude, add, add;
+  -webkit-mask-composite: source-over, source-over, source-over, source-over;
+}
+
+.uiverse-ticket-holographic {
+  background-image: linear-gradient(to bottom, rgba(255, 238, 85, 0.5), 90%, rgba(0, 0, 0, 0.15)),
+    conic-gradient(
+      at 60% 50%,
+      #ccc,
+      #ff6bfe,
+      #00f9f8,
+      #ddd,
+      #0081fd,
+      #eef0bc,
+      #0081fd,
+      #ff6bfe,
+      #0002,
+      #0081fd,
+      #ddd,
+      #01fefb,
+      #ccc
+    );
+}
+
+.uiverse-ticket-holographic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 70% 20%, #f0f, #0000),
+    repeating-radial-gradient(circle at 30% 80%, #fff, #f4a 48px, #eeeeee 150px);
+  mix-blend-mode: color-burn;
+}
+
+.uiverse-ticket-holographic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, rgba(255, 34, 0, 0.35), #f00, #0f0, rgba(255, 34, 0, 0.35));
+  mix-blend-mode: difference;
+
+  animation: uiverse-bg-pos 4s ease-in-out infinite alternate;
+  background-position: 0 0;
+  background-size: 100% 300%;
+  background-repeat: repeat;
+}
+
+@keyframes uiverse-bg-pos {
+  to {
+    background-position: 0 500px;
+  }
+}
+
+.uiverse-ticket-header {
+  position: relative;
+  grid-area: header;
+  margin: 0 10px;
+  text-align: center;
+  z-index: 1;
+  font-family: "Impact", "Space Grotesk", sans-serif;
+  font-size: 2.25rem;
+  letter-spacing: 3px;
+  color: #ffffffc0;
+  text-shadow: 0 0 0 #000;
+  -webkit-text-stroke: #fff 0.6px;
+  mix-blend-mode: difference;
+  text-transform: uppercase;
+  line-height: 1;
+  padding-top: 0.5rem;
+}
+
+.uiverse-ticket-body {
+  grid-area: body;
+  margin: 0 0.85em;
+  padding: 0.5em 0.75em;
+  font-weight: 500;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.uiverse-ticket-footer {
+  grid-area: footer;
+  z-index: 1;
+  margin: 0 1em 0.75em 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.uiverse-ticket-number {
+  margin-bottom: 0.5rem;
+  text-align: center;
+  color: #000;
+  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.uiverse-ticket-barcode {
+  justify-self: center;
+  width: 0;
+  height: 34px;
+  box-shadow:
+    0px 0 0 1px #000,
+    4px 0 0 1px #000,
+    7px 0 0 1px #000,
+    10px 0 0 1px #000,
+    14px 0 0 1px #000,
+    16px 0 0 1px #000,
+    21px 0 0 1px #000,
+    26px 0 0 1px #000,
+    29px 0 0 1px #000,
+    34px 0 0 1px #000,
+    36px 0 0 1px #000,
+    39px 0 0 1px #000,
+    43px 0 0 1px #000,
+    46px 0 0 1px #000,
+    50px 0 0 1px #000,
+    54px 0 0 1px #000,
+    58px 0 0 1px #000,
+    60px 0 0 1px #000,
+    64px 0 0 1px #000,
+    68px 0 0 1px #000,
+    70px 0 0 1px #000,
+    74px 0 0 1px #000,
+    78px 0 0 1px #000,
+    82px 0 0 1px #000,
+    86px 0 0 1px #000,
+    90px 0 0 1px #000;
+  transform: translateX(-45px);
+}
+
+.uiverse-ticket-symbol {
+  position: absolute;
+  top: 1.1em;
+  right: 4px;
+  transform: rotate(185deg);
+  font-size: 1.1em;
+  color: #fff;
+  line-height: 0.5;
+  opacity: 0.35;
+}
+
+.uiverse-ticket-notes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: 4.5rem;
+  color: #e7e7e7;
+  mix-blend-mode: color-burn;
+  transform: translateY(20%);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.4;
+  letter-spacing: 2px;
+}
+.uiverse-ticket-notes:nth-child(2) {
+  transform: translateY(45%);
+}
+.uiverse-ticket-notes:nth-child(3) {
+  transform: translateY(70%);
+}
