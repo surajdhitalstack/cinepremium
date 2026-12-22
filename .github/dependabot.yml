@@ -12,6 +12,12 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Major upgrades (e.g. vite 8) can break peer dependencies and the Vercel
+      # preview build. Handle majors manually after testing.
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: github-actions
     directory: /
