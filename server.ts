@@ -5,6 +5,12 @@ import mysql from "mysql2/promise";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
+try {
+  process.loadEnvFile();
+} catch {
+  // .env is optional; fall back to environment variables and defaults
+}
+
 const app = express();
 const PORT = 3000;
 const JWT_SECRET = process.env.JWT_SECRET || "cinepremium-secret-key-2026";
