@@ -165,7 +165,7 @@ export default function PaymentModal({
         <div className="p-6 sm:p-8 space-y-6 bg-white">
           
           {/* Order Summary Strip */}
-          <div className="border-3 border-black bg-[#FFFDF0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[4px_4px_0_#000]">
+          <div className="border-3 border-black bg-[#FFFDF0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[4px_4px_0_var(--shadow-color)]">
             <div className="space-y-0.5">
               <div className="font-mono text-[9px] font-black text-neutral-500 uppercase">
                 RESERVATION TARGET
@@ -201,7 +201,7 @@ export default function PaymentModal({
                 }}
                 className={`border-3 border-black p-2.5 flex flex-col items-center justify-center gap-1 font-mono text-xs font-black transition-all cursor-pointer ${
                   paymentMethod === 'esewa'
-                    ? 'bg-[#60BB46] text-white shadow-[4px_4px_0_#000] -translate-y-0.5'
+                    ? 'bg-[#60BB46] text-white shadow-[4px_4px_0_var(--shadow-color)] -translate-y-0.5'
                     : 'bg-white text-black hover:bg-neutral-100'
                 }`}
               >
@@ -218,7 +218,7 @@ export default function PaymentModal({
                 }}
                 className={`border-3 border-black p-2.5 flex flex-col items-center justify-center gap-1 font-mono text-xs font-black transition-all cursor-pointer ${
                   paymentMethod === 'khalti'
-                    ? 'bg-[#5D2E8E] text-white shadow-[4px_4px_0_#000] -translate-y-0.5'
+                    ? 'bg-[#5D2E8E] text-white shadow-[4px_4px_0_var(--shadow-color)] -translate-y-0.5'
                     : 'bg-white text-black hover:bg-neutral-100'
                 }`}
               >
@@ -235,7 +235,7 @@ export default function PaymentModal({
                 }}
                 className={`border-3 border-black p-2.5 flex flex-col items-center justify-center gap-1 font-mono text-xs font-black transition-all cursor-pointer ${
                   paymentMethod === 'imepay'
-                    ? 'bg-[#ED1C24] text-white shadow-[4px_4px_0_#000] -translate-y-0.5'
+                    ? 'bg-[#ED1C24] text-white shadow-[4px_4px_0_var(--shadow-color)] -translate-y-0.5'
                     : 'bg-white text-black hover:bg-neutral-100'
                 }`}
               >
@@ -266,7 +266,7 @@ export default function PaymentModal({
           {/* Form Fields */}
           <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs font-bold text-black" id="gateway-payment-form">
             {error && (
-              <div className="border-3 border-black bg-[#FF0000] text-white p-3 font-mono text-xs font-black flex items-center gap-2 shadow-[4px_4px_0_#000]">
+              <div className="border-3 border-black bg-[#FF0000] text-white p-3 font-mono text-xs font-black flex items-center gap-2 shadow-[4px_4px_0_var(--shadow-color)]">
                 <AlertCircle className="h-4 w-4 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -386,7 +386,7 @@ export default function PaymentModal({
               <button
                 type="submit"
                 disabled={processing}
-                className="w-full brutalist-btn brutalist-btn-yellow py-4 px-4 text-xs font-black shadow-[6px_6px_0_#000] gap-2"
+                className="w-full brutalist-btn brutalist-btn-yellow py-4 px-4 text-xs font-black shadow-[6px_6px_0_var(--shadow-color)] gap-2"
                 id="authorise-payment-submit-btn"
               >
                 {processing ? (

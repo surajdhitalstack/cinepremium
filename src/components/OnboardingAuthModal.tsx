@@ -86,7 +86,7 @@ export default function OnboardingAuthModal({ onSignIn, onLater }: OnboardingAut
       >
         {/* Header Section */}
         <div className="text-center space-y-2 border-b-4 border-black pb-4">
-          <div className="mx-auto h-12 w-12 bg-black text-[#FFE600] border-3 border-black flex items-center justify-center shadow-[4px_4px_0_#000]">
+          <div className="mx-auto h-12 w-12 bg-black text-[#FFE600] border-3 border-black flex items-center justify-center shadow-[4px_4px_0_var(--shadow-color)]">
             <Film className="h-6 w-6 stroke-[2.5px]" />
           </div>
 
@@ -107,7 +107,7 @@ export default function OnboardingAuthModal({ onSignIn, onLater }: OnboardingAut
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs font-bold text-black" id="auth-login-form">
           {error && (
-            <div className="border-3 border-black bg-[#FF0000] text-white p-3 font-mono text-xs font-black flex items-center gap-2 shadow-[4px_4px_0_#000]">
+            <div className="border-3 border-black bg-[#FF0000] text-white p-3 font-mono text-xs font-black flex items-center gap-2 shadow-[4px_4px_0_var(--shadow-color)]">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -186,7 +186,7 @@ export default function OnboardingAuthModal({ onSignIn, onLater }: OnboardingAut
           <div className="pt-2 space-y-3">
             <button
               type="submit"
-              className="w-full brutalist-btn brutalist-btn-yellow py-3.5 px-4 text-xs font-black shadow-[5px_5px_0_#000] gap-2"
+              className="w-full brutalist-btn brutalist-btn-yellow py-3.5 px-4 text-xs font-black shadow-[5px_5px_0_var(--shadow-color)] gap-2"
             >
               <span>{isSignMode ? 'AUTHENTICATE & ENTER' : 'CREATE ACCOUNT & SIGN IN'}</span>
               <ArrowRight className="h-4 w-4 stroke-[3px]" />

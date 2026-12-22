@@ -42,7 +42,7 @@ export default function UpcomingMovies() {
     <section className="space-y-6" id="upcoming-premieres-section">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 border-3 border-black bg-[#FFE600] text-black px-4 py-3 shadow-[6px_6px_0_#000] font-mono text-xs font-black flex items-center gap-2 animate-bounce">
+        <div className="fixed bottom-6 right-6 z-50 border-3 border-black bg-[#FFE600] text-black px-4 py-3 shadow-[6px_6px_0_var(--shadow-color)] font-mono text-xs font-black flex items-center gap-2 animate-bounce">
           <Check className="h-4 w-4 stroke-[3px]" />
           <span>{toastMessage}</span>
         </div>
@@ -74,7 +74,7 @@ export default function UpcomingMovies() {
               key={tab.value}
               type="button"
               onClick={() => setSelectedDateFilter(tab.value)}
-              className={`px-3 py-1.5 font-mono text-xs font-black border-2 border-black transition-all shadow-[3px_3px_0_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none ${
+              className={`px-3 py-1.5 font-mono text-xs font-black border-2 border-black transition-all shadow-[3px_3px_0_var(--shadow-color)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none ${
                 selectedDateFilter === tab.value
                   ? 'bg-[#FFE600] text-black'
                   : 'bg-white text-black hover:bg-neutral-100'
@@ -116,13 +116,13 @@ export default function UpcomingMovies() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80" />
 
                   {/* Release date tag */}
-                  <div className="absolute bottom-3 left-3 bg-[#FFE600] text-black border-2 border-black px-2.5 py-1 font-mono text-xs font-black uppercase shadow-[3px_3px_0_#000] flex items-center gap-1.5">
+                  <div className="absolute bottom-3 left-3 bg-[#FFE600] text-black border-2 border-black px-2.5 py-1 font-mono text-xs font-black uppercase shadow-[3px_3px_0_var(--shadow-color)] flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5" />
                     <span>{movie.releaseDate}</span>
                   </div>
 
                   {/* Format pill */}
-                  <div className="absolute top-3 right-3 bg-black text-white border-2 border-white px-2 py-0.5 font-mono text-[9px] font-black uppercase shadow-[2px_2px_0_#000]">
+                  <div className="absolute top-3 right-3 bg-black text-white border-2 border-white px-2 py-0.5 font-mono text-[9px] font-black uppercase shadow-[2px_2px_0_var(--shadow-color)]">
                     {movie.language}
                   </div>
                 </div>

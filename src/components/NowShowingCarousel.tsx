@@ -103,8 +103,8 @@ export default function NowShowingCarousel({
             {/* Content card */}
             <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 md:left-8 max-w-lg z-[16] space-y-2">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="bg-[#FFE600] text-black border border-black px-2 py-0.5 text-[9px] font-mono font-black uppercase shadow-[1.5px_1.5px_0_#000]">★ SPOTLIGHT</span>
-                <div className="bg-white text-black border border-black flex items-center gap-1 px-1.5 py-0.5 text-[9px] font-black font-mono shadow-[1.5px_1.5px_0_#000]">
+                <span className="bg-[#FFE600] text-black border border-black px-2 py-0.5 text-[9px] font-mono font-black uppercase shadow-[1.5px_1.5px_0_var(--shadow-color)]">★ SPOTLIGHT</span>
+                <div className="bg-white text-black border border-black flex items-center gap-1 px-1.5 py-0.5 text-[9px] font-black font-mono shadow-[1.5px_1.5px_0_var(--shadow-color)]">
                   <Star className="h-3 w-3 fill-[#FFE600] text-black" />
                   <span>{activeMovie.rating}/10</span>
                 </div>
@@ -112,10 +112,10 @@ export default function NowShowingCarousel({
                   <Clock className="h-3 w-3 text-[#FFE600]" />
                   <span>{activeMovie.duration}M</span>
                 </div>
-                <span className="bg-[#00F0FF] text-black border border-black px-1.5 py-0.5 text-[9px] font-mono font-black uppercase shadow-[1.5px_1.5px_0_#000]">{activeMovie.language}</span>
+                <span className="bg-[#00F0FF] text-black border border-black px-1.5 py-0.5 text-[9px] font-mono font-black uppercase shadow-[1.5px_1.5px_0_var(--shadow-color)]">{activeMovie.language}</span>
               </div>
 
-              <div className="inline-block bg-white border-2 border-black px-2.5 py-1 shadow-[2.5px_2.5px_0_#000]">
+              <div className="inline-block bg-white border-2 border-black px-2.5 py-1 shadow-[2.5px_2.5px_0_var(--shadow-color)]">
                 <h1 className="text-sm sm:text-base md:text-lg font-black tracking-tight text-black uppercase font-display leading-tight">{activeMovie.title}</h1>
               </div>
 
@@ -127,7 +127,7 @@ export default function NowShowingCarousel({
               <div className="pt-1 flex items-center gap-2">
                 <button type="button"
                   onClick={(e) => { e.stopPropagation(); handleSelectMovie(); }}
-                  className={`brutalist-btn text-[11px] py-1.5 px-3 gap-1.5 shadow-[2px_2px_0_#000] ${isOuterSelected ? 'brutalist-btn-green' : 'brutalist-btn-yellow'}`}>
+                  className={`brutalist-btn text-[11px] py-1.5 px-3 gap-1.5 shadow-[2px_2px_0_var(--shadow-color)] ${isOuterSelected ? 'brutalist-btn-green' : 'brutalist-btn-yellow'}`}>
                   <Ticket className="h-3 w-3 stroke-[2.5px]" />
                   <span className="font-bold">{isOuterSelected ? 'SELECTED (CHOOSE TIME BELOW)' : 'BOOK SEATS'}</span>
                 </button>
@@ -138,7 +138,7 @@ export default function NowShowingCarousel({
       </div>
 
       {/* Carousel Controls */}
-      <div className="absolute top-3 right-3 flex items-center gap-1.5 border-2 border-black bg-white p-1 shadow-[2px_2px_0_#000] z-20">
+      <div className="absolute top-3 right-3 flex items-center gap-1.5 border-2 border-black bg-white p-1 shadow-[2px_2px_0_var(--shadow-color)] z-20">
         <button type="button" onClick={(e) => { e.stopPropagation(); setIsPlaying(!isPlaying); }}
           className="p-1 bg-black text-white hover:bg-[#FFE600] hover:text-black transition-colors border border-black cursor-pointer"
           title={isPlaying ? "Pause Slideshow" : "Play Slideshow"}>
@@ -147,7 +147,7 @@ export default function NowShowingCarousel({
         <div className="flex gap-1 px-0.5">
           {movies.map((movie, idx) => (
             <button key={movie.id} type="button" onClick={(e) => handleDotClick(idx, e)}
-              className={`h-3 w-3 border border-black transition-all cursor-pointer ${idx === currentIndex ? 'bg-[#FFE600] scale-110 shadow-[1px_1px_0_#000]' : 'bg-neutral-300 hover:bg-neutral-400'}`}
+              className={`h-3 w-3 border border-black transition-all cursor-pointer ${idx === currentIndex ? 'bg-[#FFE600] scale-110 shadow-[1px_1px_0_var(--shadow-color)]' : 'bg-neutral-300 hover:bg-neutral-400'}`}
               title={`Go to slide ${idx + 1}`} />
           ))}
         </div>
@@ -155,7 +155,7 @@ export default function NowShowingCarousel({
 
       {/* Scroll Down Prompt */}
       <div onClick={handleSelectMovie}
-        className="absolute bottom-3 right-4 sm:right-6 hidden sm:flex items-center gap-1.5 bg-black/90 text-white border border-white/40 px-2 py-1 cursor-pointer hover:bg-[#FFE600] hover:text-black hover:border-black transition-colors z-20 shadow-[2px_2px_0_#000]">
+        className="absolute bottom-3 right-4 sm:right-6 hidden sm:flex items-center gap-1.5 bg-black/90 text-white border border-white/40 px-2 py-1 cursor-pointer hover:bg-[#FFE600] hover:text-black hover:border-black transition-colors z-20 shadow-[2px_2px_0_var(--shadow-color)]">
         <span className="text-[10px] font-mono font-black uppercase tracking-wider">SHOWTIMES & SEATS ↓</span>
       </div>
     </section>

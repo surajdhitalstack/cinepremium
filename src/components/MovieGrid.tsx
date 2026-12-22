@@ -42,7 +42,7 @@ export default function MovieGrid({ selectedMovieId, onMovieSelect, movies }: Mo
             <div className="bg-black text-[#FFE600] p-1.5 border-2 border-black">
               <Film className="h-4 w-4" />
             </div>
-            <span className="font-mono text-xs uppercase font-black tracking-widest text-black bg-[#FFE600] px-2.5 py-0.5 border-2 border-black shadow-[2px_2px_0_#000]">
+            <span className="font-mono text-xs uppercase font-black tracking-widest text-black bg-[#FFE600] px-2.5 py-0.5 border-2 border-black shadow-[2px_2px_0_var(--shadow-color)]">
               SCREENING CATALOG
             </span>
           </div>
@@ -55,7 +55,7 @@ export default function MovieGrid({ selectedMovieId, onMovieSelect, movies }: Mo
         </div>
         
         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-          <div className="flex items-center border-2 border-black bg-white p-0.5 shadow-[3px_3px_0_#000]">
+          <div className="flex items-center border-2 border-black bg-white p-0.5 shadow-[3px_3px_0_var(--shadow-color)]">
             <button type="button" onClick={() => setCategoryFilter('ALL')}
               className={`px-2.5 py-1 font-mono text-[11px] font-black uppercase transition-colors cursor-pointer ${categoryFilter === 'ALL' ? 'bg-black text-[#FFE600]' : 'bg-white text-black hover:bg-neutral-100'}`}>
               All ({movies.length})
@@ -70,7 +70,7 @@ export default function MovieGrid({ selectedMovieId, onMovieSelect, movies }: Mo
             </button>
           </div>
 
-          <div className="flex items-center border-2 border-black bg-white p-0.5 shadow-[3px_3px_0_#000]">
+          <div className="flex items-center border-2 border-black bg-white p-0.5 shadow-[3px_3px_0_var(--shadow-color)]">
             <button type="button" onClick={() => setViewLayout('grid')}
               className={`flex items-center gap-1.5 px-3 py-1 font-mono text-[11px] font-black uppercase transition-colors cursor-pointer ${viewLayout === 'grid' ? 'bg-black text-[#FFE600]' : 'bg-white text-black hover:bg-neutral-100'}`}
               title="Grid View">
@@ -103,7 +103,7 @@ export default function MovieGrid({ selectedMovieId, onMovieSelect, movies }: Mo
               return (
                 <ScrollStackItem
                   key={movie.id}
-                  itemClassName={`border-4 border-black text-black p-0 shadow-[8px_8px_0_#000] overflow-hidden transition-colors ${isActive ? 'bg-[#FFFDF0]' : 'bg-white'}`}
+                  itemClassName={`border-4 border-black text-black p-0 shadow-[8px_8px_0_var(--shadow-color)] overflow-hidden transition-colors ${isActive ? 'bg-[#FFFDF0]' : 'bg-white'}`}
                 >
                   <div className="grid grid-cols-1 md:grid-cols-12 h-full min-h-[22rem] md:min-h-[20rem]">
                     {/* Left Column: Poster + Inline Hover Trailer */}
@@ -121,11 +121,11 @@ export default function MovieGrid({ selectedMovieId, onMovieSelect, movies }: Mo
                           className="h-full w-full object-cover object-center filter contrast-105 brightness-95 hover:scale-105 transition-transform duration-500"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent md:bg-gradient-to-r md:from-transparent md:to-black/50 z-[11] pointer-events-none" />
-                        <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#FFE600] text-black border-2 border-black px-2.5 py-1 font-mono text-xs font-black shadow-[3px_3px_0_#000] z-[11]">
+                        <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#FFE600] text-black border-2 border-black px-2.5 py-1 font-mono text-xs font-black shadow-[3px_3px_0_var(--shadow-color)] z-[11]">
                           <Star className="h-3.5 w-3.5 fill-black text-black" />
                           <span>{movie.rating} ★</span>
                         </div>
-                        <div className="absolute top-3 left-3 bg-black text-white border-2 border-white px-2 py-0.5 font-mono text-[10px] font-black uppercase shadow-[2px_2px_0_#000] z-[11]">
+                        <div className="absolute top-3 left-3 bg-black text-white border-2 border-white px-2 py-0.5 font-mono text-[10px] font-black uppercase shadow-[2px_2px_0_var(--shadow-color)] z-[11]">
                           {movie.language.includes('IMAX') ? 'IMAX 3D' : movie.language.includes('Atmos') ? 'DOLBY ATMOS' : 'LASER 4K'}
                         </div>
                         <div className="absolute bottom-3 left-3 flex items-center gap-1.5 bg-black/90 text-white border border-white/50 px-2 py-1 font-mono text-[10px] font-black uppercase z-[11]">
@@ -159,7 +159,7 @@ export default function MovieGrid({ selectedMovieId, onMovieSelect, movies }: Mo
                         </div>
                         <button type="button"
                           onClick={() => onMovieSelect(movie.id)}
-                          className={`brutalist-btn text-xs py-2 px-4 gap-2 ${isActive ? 'brutalist-btn-yellow shadow-[4px_4px_0_#000]' : 'brutalist-btn-black hover:bg-[#FFE600] hover:text-black shadow-[4px_4px_0_#000]'}`}>
+                          className={`brutalist-btn text-xs py-2 px-4 gap-2 ${isActive ? 'brutalist-btn-yellow shadow-[4px_4px_0_var(--shadow-color)]' : 'brutalist-btn-black hover:bg-[#FFE600] hover:text-black shadow-[4px_4px_0_var(--shadow-color)]'}`}>
                           {isActive ? (<><Check className="h-4 w-4 stroke-[3px]" /><span>CURRENTLY SELECTED</span></>) : (<><Play className="h-3.5 w-3.5 fill-current" /><span>SELECT THIS MOVIE</span><ArrowRight className="h-4 w-4 stroke-[3px]" /></>)}
                         </button>
                       </div>
@@ -187,7 +187,7 @@ export default function MovieGrid({ selectedMovieId, onMovieSelect, movies }: Mo
                   onClick={() => onMovieSelect(movie.id)}
                   onMouseEnter={() => handleMouseEnter(movie.id)}
                   onMouseLeave={handleMouseLeave}
-                  className={`group relative flex flex-col border-4 border-black cursor-pointer select-none transition-all duration-150 ${isActive ? 'bg-[#FFE600] shadow-[10px_10px_0_#000] -translate-x-1 -translate-y-1' : 'bg-white shadow-[6px_6px_0_#000] hover:shadow-[10px_10px_0_#000] hover:-translate-x-1 hover:-translate-y-1'}`}
+                  className={`group relative flex flex-col border-4 border-black cursor-pointer select-none transition-all duration-150 ${isActive ? 'bg-[#FFE600] shadow-[10px_10px_0_var(--shadow-color)] -translate-x-1 -translate-y-1' : 'bg-white shadow-[6px_6px_0_var(--shadow-color)] hover:shadow-[10px_10px_0_var(--shadow-color)] hover:-translate-x-1 hover:-translate-y-1'}`}
                 >
                   {/* Poster with inline hover-play trailer */}
                   <HoverTrailer videoId={movie.trailer} className="relative aspect-[10/14] overflow-hidden bg-black border-b-4 border-black">
@@ -199,18 +199,18 @@ export default function MovieGrid({ selectedMovieId, onMovieSelect, movies }: Mo
                       referrerPolicy="no-referrer"
                     />
                     {/* Rating Badge */}
-                    <div className="absolute top-2.5 right-2.5 flex items-center gap-1 bg-[#FFE600] text-black border-2 border-black px-2 py-0.5 font-mono text-xs font-black shadow-[2px_2px_0_#000] z-[11]">
+                    <div className="absolute top-2.5 right-2.5 flex items-center gap-1 bg-[#FFE600] text-black border-2 border-black px-2 py-0.5 font-mono text-xs font-black shadow-[2px_2px_0_var(--shadow-color)] z-[11]">
                       <Star className="h-3 w-3 fill-black text-black" />
                       <span>{movie.rating}</span>
                     </div>
                     {/* Format Tag */}
-                    <div className="absolute bottom-2.5 left-2.5 bg-black text-white border-2 border-white px-2 py-0.5 font-mono text-[9px] font-black uppercase shadow-[2px_2px_0_#000] z-[11]">
+                    <div className="absolute bottom-2.5 left-2.5 bg-black text-white border-2 border-white px-2 py-0.5 font-mono text-[9px] font-black uppercase shadow-[2px_2px_0_var(--shadow-color)] z-[11]">
                       {movie.language.includes('IMAX') ? 'IMAX 3D' : movie.language.includes('Atmos') ? 'ATMOS 3D' : 'LASER 2D'}
                     </div>
                     {/* Hover Play HUD */}
                     {!isHovered && movie.trailer && (
                       <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-[12]">
-                        <div className="flex h-12 w-12 items-center justify-center bg-[#FFE600] text-black border-3 border-black shadow-[4px_4px_0_#000]">
+                        <div className="flex h-12 w-12 items-center justify-center bg-[#FFE600] text-black border-3 border-black shadow-[4px_4px_0_var(--shadow-color)]">
                           <Play className="h-6 w-6 fill-black ml-0.5" />
                         </div>
                       </div>

@@ -55,7 +55,7 @@ export const ScrollStack: React.FC<ScrollStackProps> = ({
     <div className={`space-y-4 w-full ${className}`.trim()}>
       {/* Top Deck Navigation Bar */}
       {showControls && (
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-black text-[#FFE600] px-4 py-2.5 border-4 border-black font-mono text-xs font-black shadow-[4px_4px_0_#000]">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-black text-[#FFE600] px-4 py-2.5 border-4 border-black font-mono text-xs font-black shadow-[4px_4px_0_var(--shadow-color)]">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 bg-[#00E676] rounded-full animate-ping" />
             <span className="text-white uppercase tracking-wider">{badge}</span>
@@ -103,7 +103,7 @@ export const ScrollStack: React.FC<ScrollStackProps> = ({
                 <button
                   type="button"
                   onClick={handlePrev}
-                  className="bg-white text-black p-1.5 border-2 border-black hover:bg-[#FFE600] transition-colors cursor-pointer shadow-[2px_2px_0_#000] active:translate-x-0.5 active:translate-y-0.5"
+                  className="bg-white text-black p-1.5 border-2 border-black hover:bg-[#FFE600] transition-colors cursor-pointer shadow-[2px_2px_0_var(--shadow-color)] active:translate-x-0.5 active:translate-y-0.5"
                   title="Previous Card"
                   aria-label="Previous Card"
                 >
@@ -112,7 +112,7 @@ export const ScrollStack: React.FC<ScrollStackProps> = ({
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="bg-white text-black p-1.5 border-2 border-black hover:bg-[#FFE600] transition-colors cursor-pointer shadow-[2px_2px_0_#000] active:translate-x-0.5 active:translate-y-0.5"
+                  className="bg-white text-black p-1.5 border-2 border-black hover:bg-[#FFE600] transition-colors cursor-pointer shadow-[2px_2px_0_var(--shadow-color)] active:translate-x-0.5 active:translate-y-0.5"
                   title="Next Card"
                   aria-label="Next Card"
                 >
@@ -137,8 +137,8 @@ export const ScrollStack: React.FC<ScrollStackProps> = ({
                 onClick={() => setCurrentIndex(idx)}
                 className={`px-3 py-1.5 font-mono text-[11px] font-black uppercase border-2 border-black whitespace-nowrap transition-all cursor-pointer ${
                   isCurrent
-                    ? 'bg-[#FFE600] text-black shadow-[3px_3px_0_#000] -translate-y-0.5'
-                    : 'bg-white text-neutral-800 hover:bg-neutral-100 shadow-[2px_2px_0_#000]'
+                    ? 'bg-[#FFE600] text-black shadow-[3px_3px_0_var(--shadow-color)] -translate-y-0.5'
+                    : 'bg-white text-neutral-800 hover:bg-neutral-100 shadow-[2px_2px_0_var(--shadow-color)]'
                 }`}
               >
                 <span className="mr-1.5 opacity-70">[{String(idx + 1).padStart(2, '0')}]</span>

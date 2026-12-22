@@ -74,7 +74,7 @@ export default function HolographicTicket({
 
       {/* Multiple Seat Selector Tabs if > 1 seat */}
       {selectedSeats.length > 1 && (
-        <div className="flex flex-wrap items-center justify-center gap-2 bg-black/90 p-2 border-3 border-black shadow-[4px_4px_0_#000]">
+        <div className="flex flex-wrap items-center justify-center gap-2 bg-black/90 p-2 border-3 border-black shadow-[4px_4px_0_var(--shadow-color)]">
           <span className="font-mono text-[10px] font-black uppercase text-[#FFE600] px-2">
             SELECT SEAT PASS:
           </span>
@@ -105,7 +105,7 @@ export default function HolographicTicket({
         className="relative group"
       >
         {/* Glow / Sparkle accents around the ticket */}
-        <div className="absolute -top-3 -right-3 z-20 bg-black text-[#FFE600] p-1.5 border-2 border-black shadow-[3px_3px_0_#000] rotate-12 animate-pulse">
+        <div className="absolute -top-3 -right-3 z-20 bg-black text-[#FFE600] p-1.5 border-2 border-black shadow-[3px_3px_0_var(--shadow-color)] rotate-12 animate-pulse">
           <Sparkles className="h-4 w-4" />
         </div>
 
@@ -172,7 +172,7 @@ export default function HolographicTicket({
       </motion.div>
 
       {/* Ticket metadata & action strip */}
-      <div className="flex items-center gap-3 bg-white border-3 border-black px-4 py-2 shadow-[4px_4px_0_#000] font-mono text-xs">
+      <div className="flex items-center gap-3 bg-white border-3 border-black px-4 py-2 shadow-[4px_4px_0_var(--shadow-color)] font-mono text-xs">
         <span className="font-black text-neutral-600">PASS CODE:</span>
         <span className="font-black text-black bg-[#FFE600] px-1.5 py-0.5 border border-black">{ticketId}</span>
         <button

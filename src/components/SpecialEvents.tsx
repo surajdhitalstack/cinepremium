@@ -94,7 +94,7 @@ export default function SpecialEvents() {
     <section className="space-y-6" id="featured-exhibitions-scroll-stack-section">
       {/* Alert toast */}
       {reservedAlert && (
-        <div className="fixed bottom-6 left-6 z-50 border-4 border-black bg-[#FFE600] text-black px-5 py-3.5 shadow-[8px_8px_0_#000] font-mono text-xs font-black flex items-center gap-2.5 animate-bounce">
+        <div className="fixed bottom-6 left-6 z-50 border-4 border-black bg-[#FFE600] text-black px-5 py-3.5 shadow-[8px_8px_0_var(--shadow-color)] font-mono text-xs font-black flex items-center gap-2.5 animate-bounce">
           <Check className="h-5 w-5 stroke-[3px] text-black" />
           <span>{reservedAlert}</span>
         </div>
@@ -107,7 +107,7 @@ export default function SpecialEvents() {
             <div className="bg-black text-[#FFE600] p-1.5 border-2 border-black">
               <Crown className="h-4 w-4" />
             </div>
-            <span className="font-mono text-xs uppercase font-black tracking-widest text-black bg-[#FFE600] px-2.5 py-0.5 border-2 border-black shadow-[2px_2px_0_#000]">
+            <span className="font-mono text-xs uppercase font-black tracking-widest text-black bg-[#FFE600] px-2.5 py-0.5 border-2 border-black shadow-[2px_2px_0_var(--shadow-color)]">
               FEATURED EXHIBITIONS & CURATED EXPERIENCES
             </span>
           </div>
@@ -120,7 +120,7 @@ export default function SpecialEvents() {
         </div>
 
         {/* Scroll helper indicator */}
-        <div className="hidden sm:flex items-center gap-2 font-mono text-[11px] font-black text-black bg-white border-2 border-black px-3 py-1.5 shadow-[3px_3px_0_#000]">
+        <div className="hidden sm:flex items-center gap-2 font-mono text-[11px] font-black text-black bg-white border-2 border-black px-3 py-1.5 shadow-[3px_3px_0_var(--shadow-color)]">
           <Sparkles className="h-3.5 w-3.5 text-black" />
           <span>CLICK TABS OR ARROWS TO EXPLORE</span>
         </div>
@@ -138,7 +138,7 @@ export default function SpecialEvents() {
           {ALL_EXHIBITIONS.map((exp, index) => (
             <ScrollStackItem
               key={exp.id}
-              itemClassName="border-4 border-black bg-white text-black p-0 shadow-[8px_8px_0_#000] overflow-hidden"
+              itemClassName="border-4 border-black bg-white text-black p-0 shadow-[8px_8px_0_var(--shadow-color)] overflow-hidden"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 h-full min-h-[19rem]">
                 
@@ -153,7 +153,7 @@ export default function SpecialEvents() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-black/60" />
                   
                   {/* Top Badge */}
-                  <div className="absolute top-3 left-3 bg-[#FFE600] text-black border-2 border-black px-2.5 py-1 font-mono text-[10px] font-black uppercase shadow-[3px_3px_0_#000]">
+                  <div className="absolute top-3 left-3 bg-[#FFE600] text-black border-2 border-black px-2.5 py-1 font-mono text-[10px] font-black uppercase shadow-[3px_3px_0_var(--shadow-color)]">
                     {exp.badge}
                   </div>
 
@@ -172,7 +172,7 @@ export default function SpecialEvents() {
                       <span className="font-mono text-[10px] font-black uppercase bg-black text-white px-2 py-0.5">
                         {exp.category}
                       </span>
-                      <span className="font-mono text-sm sm:text-base font-black text-black bg-[#FFE600] px-2.5 py-0.5 border-2 border-black shadow-[2px_2px_0_#000]">
+                      <span className="font-mono text-sm sm:text-base font-black text-black bg-[#FFE600] px-2.5 py-0.5 border-2 border-black shadow-[2px_2px_0_var(--shadow-color)]">
                         {exp.price}
                       </span>
                     </div>
@@ -209,7 +209,7 @@ export default function SpecialEvents() {
                     <button
                       type="button"
                       onClick={() => setSelectedExperience(exp)}
-                      className="w-full sm:w-auto brutalist-btn brutalist-btn-yellow text-xs py-2.5 px-5 gap-2 shadow-[4px_4px_0_#000]"
+                      className="w-full sm:w-auto brutalist-btn brutalist-btn-yellow text-xs py-2.5 px-5 gap-2 shadow-[4px_4px_0_var(--shadow-color)]"
                     >
                       <Sparkles className="h-4 w-4" />
                       <span>RESERVE PASS / INQUIRE</span>
@@ -283,7 +283,7 @@ export default function SpecialEvents() {
                 <button
                   type="button"
                   onClick={() => handleInquiry(selectedExperience.title)}
-                  className="flex-1 brutalist-btn brutalist-btn-yellow py-3 text-xs font-black gap-2 shadow-[4px_4px_0_#000]"
+                  className="flex-1 brutalist-btn brutalist-btn-yellow py-3 text-xs font-black gap-2 shadow-[4px_4px_0_var(--shadow-color)]"
                 >
                   <Check className="h-4 w-4 stroke-[3px]" />
                   <span>CONFIRM CONCIERGE INQUIRY</span>

@@ -48,7 +48,7 @@ export default function SuccessView({
         initial={{ opacity: 0, y: -20, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.3 }}
-        className="border-4 border-black bg-[#00E676] text-black p-4 sm:p-5 shadow-[8px_8px_0_#000] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+        className="border-4 border-black bg-[#00E676] text-black p-4 sm:p-5 shadow-[8px_8px_0_var(--shadow-color)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
       >
         <div className="flex items-center gap-3">
           <div className="bg-black text-[#00E676] p-2.5 border-2 border-black shrink-0">
@@ -179,7 +179,7 @@ export default function SuccessView({
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1000';
                   }}
-                  className="h-28 w-20 object-cover border-3 border-black shrink-0 bg-black shadow-[4px_4px_0_#000]"
+                  className="h-28 w-20 object-cover border-3 border-black shrink-0 bg-black shadow-[4px_4px_0_var(--shadow-color)]"
                 />
                 <div className="space-y-1.5 flex-1 min-w-0">
                   <div className="bg-[#FFE600] text-black border border-black px-2 py-0.5 font-mono text-[9px] font-black uppercase inline-block">
@@ -245,7 +245,7 @@ export default function SuccessView({
                 </div>
 
                 {/* High-Contrast QR Code */}
-                <div className="border-3 border-black bg-white p-3 shadow-[4px_4px_0_#000] shrink-0">
+                <div className="border-3 border-black bg-white p-3 shadow-[4px_4px_0_var(--shadow-color)] shrink-0">
                   <div className="w-24 h-24 bg-black p-1 flex items-center justify-center">
                     <QrCode className="h-20 w-20 text-white" />
                   </div>
@@ -278,7 +278,7 @@ export default function SuccessView({
         <button
           type="button"
           onClick={onReset}
-          className="flex-1 brutalist-btn brutalist-btn-yellow py-3.5 px-4 text-xs font-black gap-2 shadow-[6px_6px_0_#000]"
+          className="flex-1 brutalist-btn brutalist-btn-yellow py-3.5 px-4 text-xs font-black gap-2 shadow-[6px_6px_0_var(--shadow-color)]"
         >
           <RefreshCw className="h-4 w-4" />
           <span>BOOK ANOTHER SCREENING</span>

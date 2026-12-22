@@ -33,7 +33,7 @@ export default function TimeSlots({ selectedSlot, onSlotSelect }: TimeSlotsProps
         </div>
         
         {/* Date Tag */}
-        <div className="border-3 border-black bg-white px-3 py-1.5 shadow-[4px_4px_0_#000] font-mono text-xs font-black uppercase text-black flex items-center gap-2 self-start sm:self-auto">
+        <div className="border-3 border-black bg-white px-3 py-1.5 shadow-[4px_4px_0_var(--shadow-color)] font-mono text-xs font-black uppercase text-black flex items-center gap-2 self-start sm:self-auto">
           <Calendar className="h-3.5 w-3.5" />
           <span>{todayFormatted}</span>
         </div>
@@ -54,8 +54,8 @@ export default function TimeSlots({ selectedSlot, onSlotSelect }: TimeSlotsProps
                 onClick={() => onSlotSelect(slot)}
                 className={`flex items-center justify-center gap-2 py-3 px-4 text-xs font-mono font-black tracking-wider uppercase border-3 border-black cursor-pointer select-none transition-all duration-150 ${
                   isSelected
-                    ? 'bg-[#FFE600] text-black shadow-[6px_6px_0_#000] -translate-x-1 -translate-y-1 border-4'
-                    : 'bg-white text-black shadow-[4px_4px_0_#000] hover:bg-[#FFF59D] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#000] active:translate-x-1 active:translate-y-1 active:shadow-none'
+                    ? 'bg-[#FFE600] text-black shadow-[6px_6px_0_var(--shadow-color)] -translate-x-1 -translate-y-1 border-4'
+                    : 'bg-white text-black shadow-[4px_4px_0_var(--shadow-color)] hover:bg-[#FFF59D] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none'
                 }`}
               >
                 <Clock className={`h-3.5 w-3.5 ${isSelected ? 'text-black stroke-[3px]' : 'text-neutral-700'}`} />
@@ -65,7 +65,7 @@ export default function TimeSlots({ selectedSlot, onSlotSelect }: TimeSlotsProps
           })}
         </div>
         
-        <div className="flex items-center gap-2 border-2 border-black bg-[#FFFDF0] p-2 text-[11px] font-mono font-bold text-black shadow-[2px_2px_0_#000]">
+        <div className="flex items-center gap-2 border-2 border-black bg-[#FFFDF0] p-2 text-[11px] font-mono font-bold text-black shadow-[2px_2px_0_var(--shadow-color)]">
           <AlertCircle className="h-4 w-4 text-black shrink-0" />
           <span>Selecting a showtime activates the real-time auditorium seat matrix below.</span>
         </div>

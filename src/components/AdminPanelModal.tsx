@@ -184,7 +184,7 @@ export default function AdminPanelModal({ isOpen, onClose, onMoviesUpdated }: Ad
       .finally(() => setLoadingMovies(false));
   };
 
-  const totalRevenue = tickets.reduce((sum, t) => sum + t.totalPrice, 0);
+  const totalRevenue = tickets.reduce((sum, t) => sum + Number(t.totalPrice), 0);
   const totalTickets = tickets.reduce((sum, t) => sum + t.seats.length, 0);
 
   const filteredTickets = tickets.filter(t => {
@@ -514,7 +514,7 @@ export default function AdminPanelModal({ isOpen, onClose, onMoviesUpdated }: Ad
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full brutalist-btn brutalist-btn-yellow py-3 px-4 text-xs font-black shadow-[4px_4px_0_#000] gap-2 mt-2"
+                      className="w-full brutalist-btn brutalist-btn-yellow py-3 px-4 text-xs font-black shadow-[4px_4px_0_var(--shadow-color)] gap-2 mt-2"
                     >
                       {submitting ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -540,7 +540,7 @@ export default function AdminPanelModal({ isOpen, onClose, onMoviesUpdated }: Ad
                     <button
                       type="button"
                       onClick={handleResetMovies}
-                      className="bg-[#FFE600] text-black border-2 border-black px-2.5 py-1 text-[10px] font-mono font-black uppercase shadow-[2px_2px_0_#000] hover:bg-black hover:text-[#FFE600] transition-colors cursor-pointer"
+                      className="bg-[#FFE600] text-black border-2 border-black px-2.5 py-1 text-[10px] font-mono font-black uppercase shadow-[2px_2px_0_var(--shadow-color)] hover:bg-black hover:text-[#FFE600] transition-colors cursor-pointer"
                       title="Reset catalog to the 9 official titles"
                     >
                       Reset 9 Titles
@@ -556,7 +556,7 @@ export default function AdminPanelModal({ isOpen, onClose, onMoviesUpdated }: Ad
                       {movies.map((m) => (
                         <div
                           key={m.id}
-                          className="border-2 border-black p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FFFDF0] shadow-[3px_3px_0_#000]"
+                          className="border-2 border-black p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FFFDF0] shadow-[3px_3px_0_var(--shadow-color)]"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <img
@@ -610,7 +610,7 @@ export default function AdminPanelModal({ isOpen, onClose, onMoviesUpdated }: Ad
                               type="button"
                               disabled={deletingMovieId === m.id}
                               onClick={() => setConfirmDeleteId(m.id)}
-                              className="bg-[#FF0000] text-white p-2 border-2 border-black hover:bg-black transition-colors cursor-pointer shrink-0 shadow-[2px_2px_0_#000]"
+                              className="bg-[#FF0000] text-white p-2 border-2 border-black hover:bg-black transition-colors cursor-pointer shrink-0 shadow-[2px_2px_0_var(--shadow-color)]"
                               title="Delete Movie"
                             >
                               <Trash2 className="h-4 w-4" />

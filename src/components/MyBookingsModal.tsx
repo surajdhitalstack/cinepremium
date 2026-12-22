@@ -102,14 +102,14 @@ export default function MyBookingsModal({ isOpen, onClose, userEmail, bookingVer
               </p>
             </div>
           ) : error ? (
-            <div className="border-3 border-black bg-[#FF0000] text-white p-6 text-center space-y-2 font-mono shadow-[6px_6px_0_#000]">
+            <div className="border-3 border-black bg-[#FF0000] text-white p-6 text-center space-y-2 font-mono shadow-[6px_6px_0_var(--shadow-color)]">
               <AlertCircle className="h-8 w-8 mx-auto" />
               <p className="text-sm font-black uppercase">DATABASE UNREACHABLE</p>
               <p className="text-xs">{error}</p>
             </div>
           ) : tickets.length === 0 ? (
             <div className="border-3 border-dashed border-black bg-white p-12 text-center space-y-3 font-mono">
-              <div className="h-12 w-12 bg-black text-[#FFE600] flex items-center justify-center mx-auto border-2 border-black shadow-[4px_4px_0_#000]">
+              <div className="h-12 w-12 bg-black text-[#FFE600] flex items-center justify-center mx-auto border-2 border-black shadow-[4px_4px_0_var(--shadow-color)]">
                 <Ticket className="h-6 w-6" />
               </div>
               <h4 className="text-sm font-black uppercase text-black">NO TICKETS BOOKED YET</h4>
@@ -129,7 +129,7 @@ export default function MyBookingsModal({ isOpen, onClose, userEmail, bookingVer
                       <h4 className="text-base font-black uppercase text-black font-display leading-tight">
                         {ticket.movieTitle}
                       </h4>
-                      <span className="bg-black text-[#FFE600] font-mono text-xs font-black px-2.5 py-0.5 border border-black shadow-[2px_2px_0_#000]">
+                      <span className="bg-black text-[#FFE600] font-mono text-xs font-black px-2.5 py-0.5 border border-black shadow-[2px_2px_0_var(--shadow-color)]">
                         {ticket.ticketId}
                       </span>
                     </div>

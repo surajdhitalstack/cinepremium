@@ -32,12 +32,12 @@ export default function SeatGrid({
     }
     switch (type) {
       case 'ROYAL':
-        return 'bg-[#FF3366] text-white border-2 border-black shadow-[2px_2px_0_#000] hover:bg-[#FF4D7D] hover:-translate-y-0.5';
+        return 'bg-[#FF3366] text-white border-2 border-black shadow-[2px_2px_0_var(--shadow-color)] hover:bg-[#FF4D7D] hover:-translate-y-0.5';
       case 'LUXURY':
-        return 'bg-[#FFE600] text-black border-2 border-black shadow-[2px_2px_0_#000] hover:bg-[#FFF066] hover:-translate-y-0.5';
+        return 'bg-[#FFE600] text-black border-2 border-black shadow-[2px_2px_0_var(--shadow-color)] hover:bg-[#FFF066] hover:-translate-y-0.5';
       case 'STANDARD':
       default:
-        return 'bg-white text-black border-2 border-black shadow-[2px_2px_0_#000] hover:bg-neutral-100 hover:-translate-y-0.5';
+        return 'bg-white text-black border-2 border-black shadow-[2px_2px_0_var(--shadow-color)] hover:bg-neutral-100 hover:-translate-y-0.5';
     }
   };
 
@@ -59,7 +59,7 @@ export default function SeatGrid({
           </div>
           <div className="flex items-center gap-2 mt-1.5 flex-wrap">
             {onHallChange ? (
-              <div className="flex items-center border-2 border-black bg-[#FFFDF0] px-2 py-0.5 shadow-[2px_2px_0_#000] gap-1">
+              <div className="flex items-center border-2 border-black bg-[#FFFDF0] px-2 py-0.5 shadow-[2px_2px_0_var(--shadow-color)] gap-1">
                 <MapPin className="h-3 w-3 text-black" />
                 <select
                   value={selectedHall}
@@ -85,7 +85,7 @@ export default function SeatGrid({
         </div>
 
         {/* Selected count badge */}
-        <div className="border-3 border-black bg-[#FFE600] text-black px-3.5 py-1.5 text-xs font-mono font-black uppercase shadow-[3px_3px_0_#000] self-start sm:self-auto">
+        <div className="border-3 border-black bg-[#FFE600] text-black px-3.5 py-1.5 text-xs font-mono font-black uppercase shadow-[3px_3px_0_var(--shadow-color)] self-start sm:self-auto">
           {selectedSeats.length} SEATS RESERVED
         </div>
       </div>
@@ -119,7 +119,7 @@ export default function SeatGrid({
                 return (
                   <div key={rowLetter} className="flex items-center justify-center gap-3 w-full">
                     {/* Left Row Indicator */}
-                    <div className="w-7 h-7 flex items-center justify-center bg-black text-[#FFE600] border-2 border-black font-mono text-xs font-black shrink-0 shadow-[2px_2px_0_#000]">
+                    <div className="w-7 h-7 flex items-center justify-center bg-black text-[#FFE600] border-2 border-black font-mono text-xs font-black shrink-0 shadow-[2px_2px_0_var(--shadow-color)]">
                       {rowLetter}
                     </div>
 
@@ -162,7 +162,7 @@ export default function SeatGrid({
                     </div>
 
                     {/* Right Row Indicator */}
-                    <div className="w-7 h-7 flex items-center justify-center bg-black text-[#FFE600] border-2 border-black font-mono text-xs font-black shrink-0 shadow-[2px_2px_0_#000]">
+                    <div className="w-7 h-7 flex items-center justify-center bg-black text-[#FFE600] border-2 border-black font-mono text-xs font-black shrink-0 shadow-[2px_2px_0_var(--shadow-color)]">
                       {rowLetter}
                     </div>
                   </div>
@@ -172,14 +172,14 @@ export default function SeatGrid({
           </div>
 
           {/* Brutalist Legend Box */}
-          <div className="border-3 border-black bg-[#F8F9FA] p-4 shadow-[4px_4px_0_#000]">
+          <div className="border-3 border-black bg-[#F8F9FA] p-4 shadow-[4px_4px_0_var(--shadow-color)]">
             <div className="text-[10px] font-mono font-black uppercase text-black mb-3">
               TIER CLASSIFICATION & PRICING LEDGER:
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs font-mono font-bold">
               
               <div className="flex items-center gap-2">
-                <div className="w-5 h-5 bg-white border-2 border-black shadow-[2px_2px_0_#000]" />
+                <div className="w-5 h-5 bg-white border-2 border-black shadow-[2px_2px_0_var(--shadow-color)]" />
                 <div>
                   <span className="block font-black text-black">STANDARD</span>
                   <span className="text-[10px] text-neutral-600">NRs. {SEAT_PRICES.STANDARD}</span>
@@ -187,7 +187,7 @@ export default function SeatGrid({
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="w-5 h-5 bg-[#FFE600] border-2 border-black shadow-[2px_2px_0_#000]" />
+                <div className="w-5 h-5 bg-[#FFE600] border-2 border-black shadow-[2px_2px_0_var(--shadow-color)]" />
                 <div>
                   <span className="block font-black text-black">LUXURY</span>
                   <span className="text-[10px] text-neutral-600">NRs. {SEAT_PRICES.LUXURY}</span>
@@ -195,7 +195,7 @@ export default function SeatGrid({
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="w-5 h-5 bg-[#FF3366] border-2 border-black shadow-[2px_2px_0_#000]" />
+                <div className="w-5 h-5 bg-[#FF3366] border-2 border-black shadow-[2px_2px_0_var(--shadow-color)]" />
                 <div>
                   <span className="block font-black text-black">ROYAL</span>
                   <span className="text-[10px] text-neutral-600">NRs. {SEAT_PRICES.ROYAL}</span>
@@ -203,7 +203,7 @@ export default function SeatGrid({
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="w-5 h-5 bg-black text-[#FFE600] border-2 border-black flex items-center justify-center text-[10px] font-black shadow-[2px_2px_0_#000]">
+                <div className="w-5 h-5 bg-black text-[#FFE600] border-2 border-black flex items-center justify-center text-[10px] font-black shadow-[2px_2px_0_var(--shadow-color)]">
                   ✓
                 </div>
                 <div>

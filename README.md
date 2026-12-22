@@ -33,6 +33,7 @@ CinePremium Nepal is a full-stack movie ticketing portal built for the Nepali ma
 - **Payment flow** — eSewa, Khalti, IME Pay, and Card/SCT provider forms with validation and an order summary voucher.
 - **Holographic tickets** — interactive 3D ticket with hologram foil, seat pass selector, QR verification, print/save voucher, and a personal booking ledger (`MY TICKETS`).
 - **Admin console** — add/delete movies, reset the catalog to defaults, audit all tickets, and release seats from a show.
+- **Dark / light theme** — header toggle with persisted preference (`localStorage`), system-preference default, and an anti-flash init script.
 - **Responsive & accessible** — mobile-first layouts, keyboard-friendly controls, reduced-motion friendly animations.
 - **MySQL persistence** — movies, users, tickets, and occupied seats survive restarts; the server seeds default movies automatically.
 

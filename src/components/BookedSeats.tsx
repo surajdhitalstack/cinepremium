@@ -172,7 +172,7 @@ export default function BookedSeats({ movies }: BookedSeatsProps) {
       </div>
 
       {/* Loud mini-screen banner */}
-      <div className="border-4 border-black bg-[#FFE600] p-2 text-center font-mono text-[10px] font-black uppercase text-black shadow-[4px_4px_0_#000]">
+      <div className="border-4 border-black bg-[#FFE600] p-2 text-center font-mono text-[10px] font-black uppercase text-black shadow-[4px_4px_0_var(--shadow-color)]">
         PUBLISHED SCREEN ⟶ TAP A BOOKED SEAT TO RELEASE
       </div>
 
@@ -238,7 +238,7 @@ export default function BookedSeats({ movies }: BookedSeatsProps) {
                               booked
                                 ? releasingNow
                                   ? 'bg-[#FF0000] text-white border-2 border-white scale-110 cursor-pointer'
-                                  : 'bg-white text-black border border-[#00E676] cursor-pointer hover:bg-[#FFE600] shadow-[2px_2px_0_#000]'
+                                  : 'bg-white text-black border border-[#00E676] cursor-pointer hover:bg-[#FFE600] shadow-[2px_2px_0_var(--shadow-color)]'
                                 : 'bg-neutral-800 text-neutral-500 border border-neutral-700'
                             }`}
                           >

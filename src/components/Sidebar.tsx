@@ -51,7 +51,7 @@ export default function Sidebar({
       {/* Header bar */}
       <div className="flex items-center justify-between border-b-4 border-black pb-3">
         <div className="flex items-center gap-2">
-          <div className="bg-black text-[#FFE600] p-1.5 border-2 border-black shadow-[2px_2px_0_#000]">
+          <div className="bg-black text-[#FFE600] p-1.5 border-2 border-black shadow-[2px_2px_0_var(--shadow-color)]">
             <Ticket className="h-4 w-4" />
           </div>
           <div>
@@ -64,13 +64,13 @@ export default function Sidebar({
           </div>
         </div>
 
-        <div className="bg-[#FFE600] text-black border-2 border-black px-2 py-0.5 font-mono text-[10px] font-black uppercase shadow-[2px_2px_0_#000]">
+        <div className="bg-[#FFE600] text-black border-2 border-black px-2 py-0.5 font-mono text-[10px] font-black uppercase shadow-[2px_2px_0_var(--shadow-color)]">
           {selectedSeats.length} SEATS
         </div>
       </div>
 
       {/* Selected Movie Summary Card */}
-      <div className="border-3 border-black bg-[#F8F9FA] p-3 shadow-[4px_4px_0_#000] flex gap-3">
+      <div className="border-3 border-black bg-[#F8F9FA] p-3 shadow-[4px_4px_0_var(--shadow-color)] flex gap-3">
         <img
           src={movie.image}
           alt={movie.title}
@@ -148,7 +148,7 @@ export default function Sidebar({
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 10 }}
-                    className="flex items-center justify-between border-2 border-black bg-white p-2 text-xs font-mono font-bold shadow-[2px_2px_0_#000]"
+                    className="flex items-center justify-between border-2 border-black bg-white p-2 text-xs font-mono font-bold shadow-[2px_2px_0_var(--shadow-color)]"
                   >
                     <div className="flex items-center gap-2">
                       <span className="bg-black text-[#FFE600] px-2 py-0.5 font-black text-xs">
@@ -181,7 +181,7 @@ export default function Sidebar({
       </div>
 
       {/* Pricing Calculation Ledger */}
-      <div className="border-3 border-black bg-[#FFE600] p-3.5 space-y-2 shadow-[4px_4px_0_#000] font-mono text-black">
+      <div className="border-3 border-black bg-[#FFE600] p-3.5 space-y-2 shadow-[4px_4px_0_var(--shadow-color)] font-mono text-black">
         <div className="flex justify-between text-xs font-bold">
           <span>TICKET BASE:</span>
           <span>NRs. {totalPrice}</span>
@@ -213,7 +213,7 @@ export default function Sidebar({
         onClick={handleProceed}
         className={`w-full brutalist-btn text-xs sm:text-sm py-4 px-4 gap-2 ${
           selectedSeats.length > 0 && selectedSlot
-            ? 'brutalist-btn-yellow shadow-[6px_6px_0_#000]'
+            ? 'brutalist-btn-yellow shadow-[6px_6px_0_var(--shadow-color)]'
             : 'brutalist-btn-black opacity-50 cursor-not-allowed'
         }`}
         id="proceed-to-payment-btn"

@@ -1,4 +1,25 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --page-bg: #F4F0EA;
+  --surface: #FFFFFF;
+  --surface-alt: #FFFDF0;
+  --ink: #000000;
+  --line: #000000;
+  --shadow-color: #000000;
+  --neutral-bg: #E5E0D5;
+}
+
+.dark {
+  --page-bg: #0B0B0B;
+  --surface: #171717;
+  --surface-alt: #202020;
+  --ink: #F4F0EA;
+  --line: #F4F0EA;
+  --shadow-color: #FFE600;
+  --neutral-bg: #1A1A1A;
+}
 
 @theme {
   --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -586,4 +607,375 @@ body {
 }
 .uiverse-ticket-notes:nth-child(3) {
   transform: translateY(70%);
+}
+
+/* ==========================================================================
+   Dark Mode Theme
+   ========================================================================== */
+
+.dark body {
+  background-color: var(--page-bg);
+  color: var(--ink);
+}
+
+.dark .brutalist-card {
+  border-color: var(--line);
+  background-color: var(--surface);
+  box-shadow: 8px 8px 0 var(--shadow-color);
+}
+
+.dark .brutalist-card-lg {
+  border-color: var(--line);
+  background-color: var(--surface);
+  box-shadow: 10px 10px 0 var(--shadow-color);
+}
+
+.dark .brutalist-btn {
+  border-color: var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow-color);
+}
+
+.dark .brutalist-btn:hover:not(:disabled) {
+  box-shadow: 6px 6px 0 var(--shadow-color);
+}
+
+.dark .brutalist-btn:active:not(:disabled) {
+  box-shadow: 1px 1px 0 var(--shadow-color);
+}
+
+.dark .brutalist-btn:disabled {
+  box-shadow: 2px 2px 0 var(--shadow-color);
+}
+
+.dark .brutalist-btn-yellow,
+.dark .brutalist-btn-cyan,
+.dark .brutalist-btn-green,
+.dark .brutalist-btn-red {
+  border-color: #000000;
+  box-shadow: 4px 4px 0 #000000;
+}
+
+.dark .brutalist-btn-yellow:hover:not(:disabled),
+.dark .brutalist-btn-cyan:hover:not(:disabled),
+.dark .brutalist-btn-green:hover:not(:disabled),
+.dark .brutalist-btn-red:hover:not(:disabled) {
+  box-shadow: 6px 6px 0 #000000;
+}
+
+.dark .brutalist-btn-yellow:active:not(:disabled),
+.dark .brutalist-btn-cyan:active:not(:disabled),
+.dark .brutalist-btn-green:active:not(:disabled),
+.dark .brutalist-btn-red:active:not(:disabled) {
+  box-shadow: 1px 1px 0 #000000;
+}
+
+.dark .brutalist-btn-yellow:disabled,
+.dark .brutalist-btn-cyan:disabled,
+.dark .brutalist-btn-green:disabled,
+.dark .brutalist-btn-red:disabled {
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.dark .brutalist-btn-black {
+  border-color: var(--line);
+}
+
+.dark .brutalist-btn-yellow {
+  background-color: #FFE600;
+  color: #000000;
+}
+
+.dark .brutalist-btn-black {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.dark .brutalist-btn-red {
+  background-color: #FF0000;
+  color: #FFFFFF;
+}
+
+.dark .brutalist-btn-cyan {
+  background-color: #00F0FF;
+  color: #000000;
+}
+
+.dark .brutalist-btn-green {
+  background-color: #00E676;
+  color: #000000;
+}
+
+.dark .brutalist-card.bg-\[\#111111\],
+.dark .brutalist-card-lg.bg-\[\#111111\] {
+  background-color: #111111;
+}
+
+.dark .brutalist-card.bg-\[\#FFE600\],
+.dark .brutalist-card-lg.bg-\[\#FFE600\] {
+  background-color: #FFE600;
+}
+
+.dark .brutalist-card.bg-\[\#FF0000\],
+.dark .brutalist-card-lg.bg-\[\#FF0000\] {
+  background-color: #FF0000;
+}
+
+.dark .brutalist-card.bg-\[\#00E676\],
+.dark .brutalist-card-lg.bg-\[\#00E676\] {
+  background-color: #00E676;
+}
+
+.dark .brutalist-tag {
+  border-color: var(--line);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+}
+
+.dark .brutalist-tag-yellow,
+.dark .brutalist-tag-cyan {
+  border-color: #000000;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+.dark .brutalist-input {
+  border-color: var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow-color);
+}
+
+.dark .brutalist-input:focus {
+  background-color: var(--surface-alt);
+  box-shadow: 6px 6px 0 var(--shadow-color);
+}
+
+.dark .fluid-glass-panel {
+  background: rgba(20, 20, 20, 0.88);
+  border-color: var(--line);
+  box-shadow: 6px 6px 0 var(--shadow-color);
+}
+
+.dark .brutalist-dots-bg {
+  background-color: var(--page-bg);
+  background-image: radial-gradient(rgba(244, 240, 234, 0.22) 1px, transparent 1px);
+}
+
+/* Tailwind utility remapping */
+.dark .bg-white {
+  background-color: var(--surface);
+}
+
+.dark .bg-white\/70 {
+  background-color: rgba(23, 23, 23, 0.82);
+}
+
+.dark .bg-\[\#F4F0EA\] {
+  background-color: var(--page-bg);
+}
+
+.dark .bg-\[\#FFFDF0\],
+.dark .bg-\[\#F8F9FA\] {
+  background-color: var(--surface-alt);
+}
+
+.dark .text-black {
+  color: var(--ink);
+}
+
+.dark .text-black\/80 {
+  color: rgba(244, 240, 234, 0.8);
+}
+
+.dark .border-black {
+  border-color: var(--line);
+}
+
+.dark .border-black\/30 {
+  border-color: rgba(244, 240, 234, 0.3);
+}
+
+.dark .border-black\/40 {
+  border-color: rgba(244, 240, 234, 0.4);
+}
+
+.dark .text-neutral-900 {
+  color: #F4F0EA;
+}
+
+.dark .text-neutral-800 {
+  color: #E7E2DA;
+}
+
+.dark .text-neutral-700 {
+  color: #CFC9BF;
+}
+
+.dark .text-neutral-600 {
+  color: #B3ADA3;
+}
+
+.dark .text-neutral-500 {
+  color: #9A948B;
+}
+
+.dark .bg-neutral-100 {
+  background-color: #262626;
+}
+
+.dark .bg-neutral-200 {
+  background-color: #2E2E2E;
+}
+
+.dark .bg-neutral-300 {
+  background-color: #383838;
+}
+
+.dark .border-neutral-300 {
+  border-color: #444444;
+}
+
+.dark .border-neutral-400 {
+  border-color: #555555;
+}
+
+.dark .border-neutral-700 {
+  border-color: #555555;
+}
+
+.dark .border-neutral-800 {
+  border-color: #3A3A3A;
+}
+
+.dark .hover\:bg-neutral-100:hover {
+  background-color: #262626;
+}
+
+.dark .hover\:bg-neutral-200:hover {
+  background-color: #333333;
+}
+
+.dark .hover\:bg-neutral-400:hover {
+  background-color: #555555;
+}
+
+.dark .hover\:text-black:hover {
+  color: var(--ink);
+}
+
+.dark .hover\:border-black:hover {
+  border-color: var(--line);
+}
+
+.dark .group:hover .group-hover\:text-black {
+  color: var(--ink);
+}
+
+/* Accent surfaces always keep black ink and black borders */
+.dark :is(
+  .bg-\[\#FFE600\],
+  .bg-\[\#00E676\],
+  .bg-\[\#00F0FF\],
+  .brutalist-card-yellow,
+  .brutalist-btn-yellow,
+  .brutalist-btn-cyan,
+  .brutalist-btn-green,
+  .brutalist-tag-yellow,
+  .brutalist-tag-cyan
+) {
+  color: #000000;
+}
+
+.dark :is(
+  .bg-\[\#FFE600\],
+  .bg-\[\#00E676\],
+  .bg-\[\#00F0FF\],
+  .brutalist-card-yellow,
+  .brutalist-btn-yellow,
+  .brutalist-btn-cyan,
+  .brutalist-btn-green,
+  .brutalist-tag-yellow,
+  .brutalist-tag-cyan
+) :is(.text-black, .text-neutral-900, .text-neutral-800, .text-neutral-700, .text-neutral-600) {
+  color: #000000;
+}
+
+.dark :is(
+  .bg-\[\#FFE600\],
+  .bg-\[\#FF0000\],
+  .bg-\[\#00E676\],
+  .bg-\[\#00F0FF\],
+  .bg-\[\#FF3366\],
+  .bg-\[\#FF4D7D\],
+  .brutalist-card-yellow,
+  .brutalist-btn-yellow,
+  .brutalist-btn-cyan,
+  .brutalist-btn-green,
+  .brutalist-btn-red,
+  .brutalist-tag-yellow,
+  .brutalist-tag-cyan
+).border-black,
+.dark :is(
+  .bg-\[\#FFE600\],
+  .bg-\[\#FF0000\],
+  .bg-\[\#00E676\],
+  .bg-\[\#00F0FF\],
+  .bg-\[\#FF3366\],
+  .bg-\[\#FF4D7D\],
+  .brutalist-card-yellow,
+  .brutalist-btn-yellow,
+  .brutalist-btn-cyan,
+  .brutalist-btn-green,
+  .brutalist-btn-red,
+  .brutalist-tag-yellow,
+  .brutalist-tag-cyan
+) .border-black {
+  border-color: #000000;
+}
+
+.dark .hover\:bg-\[\#FFE600\]:hover,
+.dark .hover\:bg-\[\#FFF59D\]:hover,
+.dark .hover\:bg-\[\#FFF066\]:hover {
+  color: #000000;
+  border-color: #000000;
+}
+
+.dark ::selection {
+  background-color: #FFE600;
+  color: #000000;
+}
+
+/* The holographic ticket keeps its own light artwork and dark ink in both themes */
+.dark .uiverse-ticket-body,
+.dark .uiverse-ticket-body .text-black,
+.dark .uiverse-ticket-body .text-neutral-900,
+.dark .uiverse-ticket-body .text-neutral-800,
+.dark .uiverse-ticket-body .text-black\/80 {
+  color: #000000;
+}
+
+.dark .uiverse-ticket-body .border-black\/30 {
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
+.dark .uiverse-ticket-body .border-black\/40 {
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+.dark .uiverse-ticket-body .bg-white\/70 {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: var(--neutral-bg);
+  border-left-color: var(--line);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #FFE600;
+  border-color: var(--line);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--ink);
 }
