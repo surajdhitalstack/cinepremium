@@ -10,6 +10,7 @@ interface HeaderProps {
   onSignInClick: () => void;
   onMyBookingsClick: () => void;
   onAdminClick: () => void;
+  onLogoClick: () => void;
 }
 
 export default function Header({ 
@@ -19,14 +20,22 @@ export default function Header({
   onSignOut,
   onSignInClick,
   onMyBookingsClick,
-  onAdminClick
+  onAdminClick,
+  onLogoClick
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b-2 border-black">
       <div className="w-full mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-2.5">
         
         {/* CinePremium Logo that 3D letter swaps into "FOR MOVIES" every once in a while */}
-        <div className="flex items-center gap-2 group cursor-pointer" id="brand-logo-section">
+        <button
+          type="button"
+          onClick={onLogoClick}
+          title="Back to Home"
+          aria-label="Go to home page"
+          className="flex items-center gap-2 group cursor-pointer text-left"
+          id="brand-logo-section"
+        >
           <div className="flex h-8 w-8 items-center justify-center bg-black text-[#FFE600] border-2 border-black shadow-[2px_2px_0_#000] shrink-0 group-hover:scale-105 transition-transform">
             <Film className="h-4.5 w-4.5 stroke-[2.5px]" />
           </div>
@@ -41,7 +50,7 @@ export default function Header({
               trigger="both"
             />
           </div>
-        </div>
+        </button>
 
         {/* Small Login Button / User Controls */}
         <div className="flex items-center gap-2" id="header-user-actions">

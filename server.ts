@@ -1,9 +1,7 @@
 import express from "express";
 import path from "path";
-import fs from "fs";
 import { createServer as createViteServer } from "vite";
-import { initializeApp, getApps } from "firebase-admin/app";
-import { getFirestore } from "firebase-admin/firestore";
+import mysql from "mysql2/promise";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
@@ -36,48 +34,26 @@ function requireAdmin(req: any, res: any, next: any) {
 
 app.use(express.json());
 
-// --- FIREBASE ADMIN / DB SETUP ---
-const configPath = path.join(process.cwd(), "firebase-applet-config.json");
-let firebaseConfig: any = null;
-if (fs.existsSync(configPath)) {
-  try {
-    firebaseConfig = JSON.parse(fs.readFileSync(configPath, "utf8"));
-  } catch (err) {
-    console.error("Failed to parse firebase-applet-config.json:", err);
-  }
-}
+// --- MYSQL SETUP ---
+const DB_HOST = process.env.DB_HOST || "localhost";
+const DB_USER = process.env.DB_USER || "root";
+const DB_PASSWORD = process.env.DB_PASSWORD || "";
+const DB_NAME = process.env.DB_NAME || "cinepremium";
 
-const projectId = firebaseConfig?.projectId || process.env.GOOGLE_CLOUD_PROJECT || "myfirstapplication-1b4f4897";
-const databaseId = firebaseConfig?.firestoreDatabaseId || "ai-studio-cinepremiumnepal-98bf12c1-2b51-4ded-85b2-4819f1470737";
-
-let db: any = null;
-let useFirestoreFallback = true;
-
-try {
-  if (!getApps().length) {
-    initializeApp({
-      projectId: projectId,
-    });
-  }
-  db = getFirestore(databaseId);
-  console.log(`Firebase Admin initialized. Using Database: ${databaseId}`);
-  useFirestoreFallback = false;
-} catch (error) {
-  console.warn("Firebase initialization failed, using local fallback storage.");
-  useFirestoreFallback = true;
-}
-
-process.on("unhandledRejection", (reason) => {
-  // Suppress noisy Firebase credential warnings
-  if (String(reason).includes("Could not load the default credentials")) {
-    if (!useFirestoreFallback) {
-      console.warn("Firebase credentials not found, switching to local fallback.");
-      useFirestoreFallback = true;
-    }
-  } else {
-    console.warn("Unhandled rejection:", reason);
-  }
+const pool = mysql.createPool({
+  host: DB_HOST,
+  user: DB_USER,
+  password: DB_PASSWORD,
+  database: DB_NAME,
+  waitForConnections: true,
+  connectionLimit: 10,
 });
+
+async function initDB() {
+  const conn = await pool.getConnection();
+  console.log(`MySQL connected: ${DB_HOST}/${DB_NAME}`);
+  conn.release();
+}
 
 // Default list of premium Nepalese and International movies
 const DEFAULT_MOVIES = [
@@ -200,86 +176,26 @@ const DEFAULT_MOVIES = [
   }
 ];
 
-// Local fallback database files
-const USERS_DB_PATH = path.join(process.cwd(), "users.json");
-const FALLBACK_DB_PATH = path.join(process.cwd(), "tickets_backup.json");
-if (!fs.existsSync(USERS_DB_PATH)) {
-  fs.writeFileSync(USERS_DB_PATH, JSON.stringify({ users: [] }, null, 2));
-}
-if (!fs.existsSync(FALLBACK_DB_PATH)) {
-  fs.writeFileSync(FALLBACK_DB_PATH, JSON.stringify({ tickets: [], occupied_seats: {}, movies: DEFAULT_MOVIES }, null, 2));
-} else {
+// Seed movies into MySQL on startup only if the table is empty
+async function seedMoviesIfEmpty() {
   try {
-    const backup = JSON.parse(fs.readFileSync(FALLBACK_DB_PATH, "utf8"));
-    if (!Array.isArray(backup.movies) || backup.movies.length === 0) {
-      backup.movies = [...DEFAULT_MOVIES];
-      fs.writeFileSync(FALLBACK_DB_PATH, JSON.stringify(backup, null, 2));
-    }
-  } catch (e) {
-    console.error("Backup repair failed, recreating", e);
-    fs.writeFileSync(FALLBACK_DB_PATH, JSON.stringify({ tickets: [], occupied_seats: {}, movies: DEFAULT_MOVIES }, null, 2));
-  }
-}
-
-// Helper to read/write users
-function readUsersData() {
-  try {
-    return JSON.parse(fs.readFileSync(USERS_DB_PATH, "utf8"));
-  } catch (e) {
-    return { users: [] };
-  }
-}
-function writeUsersData(data: any) {
-  try {
-    fs.writeFileSync(USERS_DB_PATH, JSON.stringify(data, null, 2));
-  } catch (e) {
-    console.error("Failed to write users database:", e);
-  }
-}
-
-// Helper to read fallback data
-function readFallbackData() {
-  try {
-    const data = JSON.parse(fs.readFileSync(FALLBACK_DB_PATH, "utf8"));
-    if (!Array.isArray(data.movies) || data.movies.length === 0) data.movies = [...DEFAULT_MOVIES];
-    return data;
-  } catch (e) {
-    return { tickets: [], occupied_seats: {}, movies: [...DEFAULT_MOVIES] };
-  }
-}
-
-// Helper to write fallback data
-function writeFallbackData(data: any) {
-  try {
-    fs.writeFileSync(FALLBACK_DB_PATH, JSON.stringify(data, null, 2));
-  } catch (e) {
-    console.error("Failed to write to local fallback database:", e);
-  }
-}
-
-// Seed movies into Firestore on startup only if the collection is empty
-async function seedMoviesInFirestoreIfEmpty() {
-  if (useFirestoreFallback || !db) return;
-  try {
-    const snapshot = await db.collection("movies").get();
-    if (snapshot.empty) {
-      console.log("Seeding Firestore 'movies' catalog with default titles...");
+    const [rows]: any[] = await pool.query("SELECT COUNT(*) as count FROM movies");
+    if (rows[0].count === 0) {
+      console.log("Seeding MySQL 'movies' table with default titles...");
       for (const m of DEFAULT_MOVIES) {
-        await db.collection("movies").doc(m.id).set(m);
+        await pool.query(
+          "INSERT INTO movies (id, title, genre, rating, duration, language, image, backdrop, description, gradient, trailer) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          [m.id, m.title, m.genre, m.rating, m.duration, m.language, m.image, m.backdrop, m.description, m.gradient, m.trailer]
+        );
       }
-      console.log("Firestore default movies successfully seeded!");
+      console.log("MySQL default movies seeded successfully!");
     } else {
-      console.log("Firestore 'movies' catalog already populated, skipping seed.");
+      console.log("MySQL 'movies' table already populated, skipping seed.");
     }
-  } catch (err: any) {
-    console.warn("Firestore access restricted or unavailable, using local fallback:", err?.message || err);
-    useFirestoreFallback = true;
+  } catch (err) {
+    console.error("Failed to seed movies:", err);
   }
 }
-seedMoviesInFirestoreIfEmpty().catch(() => {
-  useFirestoreFallback = true;
-  console.warn("Firestore seeding skipped, using local fallback storage.");
-});
 
 // --- API ENDPOINTS ---
 
@@ -291,32 +207,17 @@ app.get("/api/occupied-seats", async (req, res) => {
   }
 
   const key = `${hall}_${movieId}_${slot}`.replace(/[\s,\/]+/g, "_");
-  const localReleaseData = readFallbackData();
-  const releasedLocal = localReleaseData.released_seats?.[key] || [];
 
-  if (!useFirestoreFallback && db) {
-    try {
-      const docRef = db.collection("occupied_seats").doc(key);
-      const docSnap = await docRef.get();
-      if (docSnap.exists) {
-        const data = docSnap.data();
-        const booked = data.seats || [];
-        const seats = booked.filter((s: any) => !releasedLocal.includes(s));
-        return res.json({ seats });
-      } else {
-        await docRef.set({ seats: [] });
-        return res.json({ seats: [] });
-      }
-    } catch (err) {
-      console.warn("Firestore occupied-seats fetch failed, using local fallback:", err);
-      useFirestoreFallback = true;
+  try {
+    const [rows]: any[] = await pool.query("SELECT seats FROM occupied_seats WHERE `key` = ?", [key]);
+    if (rows.length > 0 && rows[0].seats) {
+      return res.json({ seats: JSON.parse(rows[0].seats) });
     }
+    return res.json({ seats: [] });
+  } catch (err) {
+    console.error("Error fetching occupied seats:", err);
+    return res.status(500).json({ error: "Database error" });
   }
-
-  const localData = readFallbackData();
-  const booked = localData.occupied_seats[key] || [];
-  const seats = Array.from(new Set(booked)).filter((s) => !releasedLocal.includes(s));
-  return res.json({ seats });
 });
 
 // 2. POST create ticket
@@ -354,41 +255,31 @@ app.post("/api/tickets", async (req, res) => {
 
   const key = `${hall}_${movieId}_${slot}`.replace(/[\s,\/]+/g, "_");
 
-  let savedToFirestore = false;
-  if (!useFirestoreFallback && db) {
-    try {
-      await db.collection("tickets").doc(ticketId).set(ticketObj);
-      const docRef = db.collection("occupied_seats").doc(key);
-      await db.runTransaction(async (transaction: any) => {
-        const docSnap = await transaction.get(docRef);
-        let existingBooked: string[] = [];
-        if (docSnap.exists) {
-          existingBooked = docSnap.data().seats || [];
-        }
-        const updatedBooked = Array.from(new Set([...existingBooked, ...seats]));
-        transaction.set(docRef, { seats: updatedBooked }, { merge: true });
-      });
-      savedToFirestore = true;
-      console.log(`Ticket ${ticketId} saved to Firestore successfully.`);
-    } catch (err) {
-      console.warn("Firestore reservation saving failed, using local fallback:", err);
-      useFirestoreFallback = true;
+  try {
+    // Insert ticket
+    await pool.query(
+      "INSERT INTO tickets (ticket_id, movie_id, movie_title, hall, slot, seats, total_price, payment_method, user_email, user_name) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      [ticketId, movieId, movieTitle, hall, slot, JSON.stringify(seats), totalPrice, paymentMethod, userEmail || "guest", userName || "Guest Patron"]
+    );
+
+    // Update occupied seats
+    const [existing]: any[] = await pool.query("SELECT seats FROM occupied_seats WHERE `key` = ?", [key]);
+    let booked: string[] = [];
+    if (existing.length > 0 && existing[0].seats) {
+      booked = JSON.parse(existing[0].seats);
     }
-  }
+    const updatedBooked = Array.from(new Set([...booked, ...seats]));
+    await pool.query(
+      "INSERT INTO occupied_seats (`key`, seats) VALUES (?, ?) ON DUPLICATE KEY UPDATE seats = ?",
+      [key, JSON.stringify(updatedBooked), JSON.stringify(updatedBooked)]
+    );
 
-  const localData = readFallbackData();
-  localData.tickets.push(ticketObj);
-  if (!localData.occupied_seats[key]) {
-    localData.occupied_seats[key] = [];
+    console.log(`Ticket ${ticketId} saved to MySQL successfully.`);
+    return res.json({ success: true, ticket: ticketObj });
+  } catch (err) {
+    console.error("Error saving ticket:", err);
+    return res.status(500).json({ error: "Database error" });
   }
-  localData.occupied_seats[key] = Array.from(new Set([...localData.occupied_seats[key], ...seats]));
-  writeFallbackData(localData);
-
-  return res.json({
-    success: true,
-    ticket: ticketObj,
-    savedToFirestore,
-  });
 });
 
 // 3. GET all tickets for a user
@@ -398,48 +289,53 @@ app.get("/api/my-tickets", async (req, res) => {
     return res.status(400).json({ error: "Missing email parameter" });
   }
 
-  if (!useFirestoreFallback && db) {
-    try {
-      const snapshot = await db.collection("tickets").where("userEmail", "==", email).orderBy("createdAt", "desc").get();
-      const tickets: any[] = [];
-      snapshot.forEach((doc: any) => {
-        tickets.push(doc.data());
-      });
-      return res.json({ tickets });
-    } catch (err) {
-      console.warn("Firestore my-tickets fetch failed, using local fallback:", err);
-      useFirestoreFallback = true;
-    }
+  try {
+    const [rows]: any[] = await pool.query(
+      "SELECT * FROM tickets WHERE user_email = ? ORDER BY created_at DESC",
+      [email]
+    );
+    const tickets = rows.map((row: any) => ({
+      ticketId: row.ticket_id,
+      movieId: row.movie_id,
+      movieTitle: row.movie_title,
+      hall: row.hall,
+      slot: row.slot,
+      seats: JSON.parse(row.seats || "[]"),
+      totalPrice: row.total_price,
+      paymentMethod: row.payment_method,
+      userEmail: row.user_email,
+      userName: row.user_name,
+      createdAt: row.created_at,
+    }));
+    return res.json({ tickets });
+  } catch (err) {
+    console.error("Error fetching user tickets:", err);
+    return res.status(500).json({ error: "Database error" });
   }
-
-  const localData = readFallbackData();
-  const tickets = localData.tickets
-    .filter((t: any) => t.userEmail === email)
-    .sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-
-  return res.json({ tickets });
 });
 
 // 4. GET all movies
-app.get("/api/movies", async (req, res) => {
-  if (!useFirestoreFallback && db) {
-    try {
-      const snapshot = await db.collection("movies").get();
-      if (!snapshot.empty) {
-        const movies: any[] = [];
-        snapshot.forEach((doc: any) => {
-          movies.push(doc.data());
-        });
-        return res.json({ movies });
-      }
-    } catch (err) {
-      console.warn("Firestore fetch movies failed, using local fallback:", err);
-      useFirestoreFallback = true;
-    }
+app.get("/api/movies", async (_req, res) => {
+  try {
+    const [rows]: any[] = await pool.query("SELECT * FROM movies");
+    const movies = rows.map((row: any) => ({
+      id: row.id,
+      title: row.title,
+      genre: row.genre,
+      rating: row.rating,
+      duration: row.duration,
+      language: row.language,
+      image: row.image,
+      backdrop: row.backdrop,
+      description: row.description,
+      gradient: row.gradient,
+      trailer: row.trailer,
+    }));
+    return res.json({ movies });
+  } catch (err) {
+    console.error("Error fetching movies:", err);
+    return res.status(500).json({ error: "Database error" });
   }
-
-  const localData = readFallbackData();
-  return res.json({ movies: localData.movies || [] });
 });
 
 // 5. POST add movie
@@ -462,93 +358,71 @@ app.post("/api/movies", requireAdmin, async (req, res) => {
     gradient: gradient || "from-amber-600/30 to-slate-950/90"
   };
 
-  if (!useFirestoreFallback && db) {
-    try {
-      await db.collection("movies").doc(generatedId).set(movieObj);
-      console.log(`Movie ${title} saved to Firestore.`);
-    } catch (err) {
-      console.warn("Firestore save movie failed, using local fallback:", err);
-      useFirestoreFallback = true;
-    }
+  try {
+    await pool.query(
+      "INSERT INTO movies (id, title, genre, rating, duration, language, image, description, gradient) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      [generatedId, movieObj.title, movieObj.genre, movieObj.rating, movieObj.duration, movieObj.language, movieObj.image, movieObj.description, movieObj.gradient]
+    );
+    console.log(`Movie ${title} saved to MySQL.`);
+    return res.json({ success: true, movie: movieObj });
+  } catch (err) {
+    console.error("Error adding movie:", err);
+    return res.status(500).json({ error: "Database error" });
   }
-
-  const localData = readFallbackData();
-  if (!Array.isArray(localData.movies)) localData.movies = [...DEFAULT_MOVIES];
-  localData.movies.push(movieObj);
-  writeFallbackData(localData);
-
-  return res.json({ success: true, movie: movieObj });
 });
 
 // 6. DELETE remove movie
 app.delete("/api/movies/:id", requireAdmin, async (req, res) => {
   const { id } = req.params;
-
-  if (!useFirestoreFallback && db) {
-    try {
-      await db.collection("movies").doc(id).delete();
-      console.log(`Movie ${id} deleted from Firestore.`);
-    } catch (err) {
-      console.warn("Firestore delete movie failed, using local fallback:", err);
-      useFirestoreFallback = true;
-    }
+  try {
+    await pool.query("DELETE FROM movies WHERE id = ?", [id]);
+    console.log(`Movie ${id} deleted from MySQL.`);
+    return res.json({ success: true, message: "Movie deleted successfully" });
+  } catch (err) {
+    console.error("Error deleting movie:", err);
+    return res.status(500).json({ error: "Database error" });
   }
-
-  const localData = readFallbackData();
-  if (!Array.isArray(localData.movies)) localData.movies = [...DEFAULT_MOVIES];
-  localData.movies = localData.movies.filter((m: any) => m.id !== id);
-  writeFallbackData(localData);
-
-  return res.json({ success: true, message: "Movie deleted successfully" });
 });
 
 // 6b. POST reset movies to default 9 titles
-app.post("/api/movies/reset", requireAdmin, async (req, res) => {
-  if (!useFirestoreFallback && db) {
-    try {
-      const snapshot = await db.collection("movies").get();
-      const batch = db.batch();
-      snapshot.docs.forEach((doc: any) => {
-        batch.delete(doc.ref);
-      });
-      await batch.commit();
-
-      for (const m of DEFAULT_MOVIES) {
-        await db.collection("movies").doc(m.id).set(m);
-      }
-    } catch (err) {
-      console.warn("Firestore reset movies failed, using local fallback:", err);
-      useFirestoreFallback = true;
+app.post("/api/movies/reset", requireAdmin, async (_req, res) => {
+  try {
+    await pool.query("DELETE FROM movies");
+    for (const m of DEFAULT_MOVIES) {
+      await pool.query(
+        "INSERT INTO movies (id, title, genre, rating, duration, language, image, backdrop, description, gradient, trailer) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        [m.id, m.title, m.genre, m.rating, m.duration, m.language, m.image, m.backdrop, m.description, m.gradient, m.trailer]
+      );
     }
+    return res.json({ success: true, movies: DEFAULT_MOVIES });
+  } catch (err) {
+    console.error("Error resetting movies:", err);
+    return res.status(500).json({ error: "Database error" });
   }
-
-  const localData = readFallbackData();
-  localData.movies = [...DEFAULT_MOVIES];
-  writeFallbackData(localData);
-
-  return res.json({ success: true, movies: DEFAULT_MOVIES });
 });
 
 // 7. GET all tickets (Administrative Audit Log)
-app.get("/api/admin/all-tickets", requireAdmin, async (req, res) => {
-  if (!useFirestoreFallback && db) {
-    try {
-      const snapshot = await db.collection("tickets").get();
-      const tickets: any[] = [];
-      snapshot.forEach((doc: any) => {
-        tickets.push(doc.data());
-      });
-      const sortedTickets = tickets.sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-      return res.json({ tickets: sortedTickets });
-    } catch (err) {
-      console.warn("Firestore all-tickets fetch failed, using local fallback:", err);
-      useFirestoreFallback = true;
-    }
+app.get("/api/admin/all-tickets", requireAdmin, async (_req, res) => {
+  try {
+    const [rows]: any[] = await pool.query("SELECT * FROM tickets ORDER BY created_at DESC");
+    const tickets = rows.map((row: any) => ({
+      ticketId: row.ticket_id,
+      movieId: row.movie_id,
+      movieTitle: row.movie_title,
+      hall: row.hall,
+      slot: row.slot,
+      seats: JSON.parse(row.seats || "[]"),
+      totalPrice: row.total_price,
+      paymentMethod: row.payment_method,
+      userEmail: row.user_email,
+      userName: row.user_name,
+      createdAt: row.created_at,
+    }));
+    return res.json({ tickets });
+  } catch (err) {
+    console.error("Error fetching all tickets:", err);
+    return res.status(500).json({ error: "Database error" });
   }
-
-  const localData = readFallbackData();
-  const tickets = [...(localData.tickets || [])].sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-  return res.json({ tickets });
 });
 
 // 8. POST release specific seats (Administrative seat release)
@@ -561,44 +435,33 @@ app.post("/api/admin/release-seats", requireAdmin, async (req, res) => {
   const releaseSet = new Set(seats);
   const key = `${hall}_${movieId}_${slot}`.replace(/[\s,\/]+/g, "_");
 
-  // Update occupied seats in local fallback
-  const localData = readFallbackData();
-  if (localData.occupied_seats[key]) {
-    localData.occupied_seats[key] = localData.occupied_seats[key].filter((s: string) => !releaseSet.has(s));
-  }
-  // Persist released seats so deterministic seeded occupancy stays released
-  if (!localData.released_seats) localData.released_seats = {};
-  if (!localData.released_seats[key]) localData.released_seats[key] = [];
-  localData.released_seats[key] = Array.from(new Set([...localData.released_seats[key], ...seats]));
-  // Also strip released seats from associated ticket records
-  if (Array.isArray(localData.tickets)) {
-    localData.tickets = localData.tickets.map((t: any) => {
-      if (t.hall === hall && t.movieId === movieId && t.slot === slot && Array.isArray(t.seats)) {
-        const remaining = t.seats.filter((s: string) => !releaseSet.has(s));
-        if (remaining.length !== t.seats.length) {
-          const released = t.seats.filter((s: string) => releaseSet.has(s));
-          return { ...t, seats: remaining, releasedSeats: [...(t.releasedSeats || []), ...released] };
-        }
-      }
-      return t;
-    });
-  }
-  writeFallbackData(localData);
-
-  if (!useFirestoreFallback && db) {
-    try {
-      const docRef = db.collection("occupied_seats").doc(key);
-      const docSnap = await docRef.get();
-      let existing: string[] = [];
-      if (docSnap.exists) existing = (docSnap.data() as any).seats || [];
-      await docRef.set({ seats: existing.filter((s: string) => !releaseSet.has(s)) }, { merge: true });
-    } catch (err) {
-      console.warn("Firestore release-seats failed, using local fallback:", err);
-      useFirestoreFallback = true;
+  try {
+    // Get current occupied seats
+    const [existing]: any[] = await pool.query("SELECT seats FROM occupied_seats WHERE `key` = ?", [key]);
+    if (existing.length > 0 && existing[0].seats) {
+      let booked: string[] = JSON.parse(existing[0].seats);
+      booked = booked.filter((s: string) => !releaseSet.has(s));
+      await pool.query("UPDATE occupied_seats SET seats = ? WHERE `key` = ?", [JSON.stringify(booked), key]);
     }
-  }
 
-  return res.json({ success: true, released: seats, message: "Seats released successfully" });
+    // Update tickets to remove released seats
+    const [tickets]: any[] = await pool.query(
+      "SELECT ticket_id, seats FROM tickets WHERE hall = ? AND movie_id = ? AND slot = ?",
+      [hall, movieId, slot]
+    );
+    for (const ticket of tickets) {
+      const ticketSeats: string[] = JSON.parse(ticket.seats || "[]");
+      const remaining = ticketSeats.filter((s: string) => !releaseSet.has(s));
+      if (remaining.length !== ticketSeats.length) {
+        await pool.query("UPDATE tickets SET seats = ? WHERE ticket_id = ?", [JSON.stringify(remaining), ticket.ticket_id]);
+      }
+    }
+
+    return res.json({ success: true, released: seats, message: "Seats released successfully" });
+  } catch (err) {
+    console.error("Error releasing seats:", err);
+    return res.status(500).json({ error: "Database error" });
+  }
 });
 
 // --- AUTH ENDPOINTS ---
@@ -617,45 +480,28 @@ app.post("/api/auth/register", async (req, res) => {
 
   const cleanEmail = email.trim().toLowerCase();
 
-  // Block attempts to hijack the reserved administrator ID/email
   if (cleanEmail === ADMIN_ID || cleanEmail === ADMIN_EMAIL || cleanEmail.includes("admin")) {
     return res.status(400).json({ error: "The administrator identity is reserved for system executives." });
   }
 
-  // Check Firestore first
-  if (!useFirestoreFallback && db) {
-    try {
-      const existing = await db.collection("users").where("email", "==", cleanEmail).get();
-      if (!existing.empty) {
-        return res.status(409).json({ error: "Email already registered" });
-      }
-
-      const hashedPassword = await bcrypt.hash(password, 10);
-      const userObj = { name: name.trim(), email: cleanEmail, password: hashedPassword, createdAt: new Date().toISOString() };
-      await db.collection("users").doc(cleanEmail).set(userObj);
-
-      const token = jwt.sign({ email: cleanEmail, name: name.trim() }, JWT_SECRET, { expiresIn: "7d" });
-      return res.json({ success: true, user: { name: name.trim(), email: cleanEmail }, token });
-    } catch (err) {
-      console.warn("Firestore register failed, using local fallback:", err);
-      useFirestoreFallback = true;
+  try {
+    const [existing]: any[] = await pool.query("SELECT email FROM users WHERE email = ?", [cleanEmail]);
+    if (existing.length > 0) {
+      return res.status(409).json({ error: "Email already registered" });
     }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+    await pool.query(
+      "INSERT INTO users (email, name, password) VALUES (?, ?, ?)",
+      [cleanEmail, name.trim(), hashedPassword]
+    );
+
+    const token = jwt.sign({ email: cleanEmail, name: name.trim() }, JWT_SECRET, { expiresIn: "7d" });
+    return res.json({ success: true, user: { name: name.trim(), email: cleanEmail }, token });
+  } catch (err) {
+    console.error("Error registering user:", err);
+    return res.status(500).json({ error: "Database error" });
   }
-
-  // Local fallback
-  const localData = readUsersData();
-  if (!localData.users) localData.users = [];
-  if (localData.users.find((u: any) => u.email === cleanEmail)) {
-    return res.status(409).json({ error: "Email already registered" });
-  }
-
-  const hashedPassword = await bcrypt.hash(password, 10);
-  const userObj = { name: name.trim(), email: cleanEmail, password: hashedPassword, createdAt: new Date().toISOString() };
-  localData.users.push(userObj);
-  writeUsersData(localData);
-
-  const token = jwt.sign({ email: cleanEmail, name: name.trim() }, JWT_SECRET, { expiresIn: "7d" });
-  return res.json({ success: true, user: { name: name.trim(), email: cleanEmail }, token });
 });
 
 // POST /api/auth/login - Login an existing user or the administrator
@@ -668,8 +514,7 @@ app.post("/api/auth/login", async (req, res) => {
 
   const cleanEmail = email.trim().toLowerCase();
 
-  // Administrator login is verified exclusively on the server so credentials
-  // never exist in the frontend bundle.
+  // Administrator login
   const isAdminAttempt = cleanEmail === ADMIN_ID || cleanEmail === ADMIN_EMAIL;
   if (isAdminAttempt) {
     if (password !== ADMIN_PASSWORD) {
@@ -687,45 +532,31 @@ app.post("/api/auth/login", async (req, res) => {
     });
   }
 
-  // Check Firestore first
-  if (!useFirestoreFallback && db) {
-    try {
-      const docSnap = await db.collection("users").doc(cleanEmail).get();
-      if (docSnap.exists) {
-        const userData = docSnap.data();
-        const valid = await bcrypt.compare(password, userData.password);
-        if (!valid) {
-          return res.status(401).json({ error: "Invalid password" });
-        }
-        const token = jwt.sign({ email: cleanEmail, name: userData.name }, JWT_SECRET, { expiresIn: "7d" });
-        return res.json({ success: true, user: { name: userData.name, email: cleanEmail }, token });
-      }
-    } catch (err) {
-      console.warn("Firestore login failed, using local fallback:", err);
-      useFirestoreFallback = true;
+  try {
+    const [rows]: any[] = await pool.query("SELECT * FROM users WHERE email = ?", [cleanEmail]);
+    if (rows.length === 0) {
+      return res.status(404).json({ error: "User not found. Please register first." });
     }
+
+    const user = rows[0];
+    const valid = await bcrypt.compare(password, user.password);
+    if (!valid) {
+      return res.status(401).json({ error: "Invalid password" });
+    }
+
+    const token = jwt.sign({ email: cleanEmail, name: user.name }, JWT_SECRET, { expiresIn: "7d" });
+    return res.json({ success: true, user: { name: user.name, email: cleanEmail }, token });
+  } catch (err) {
+    console.error("Error logging in:", err);
+    return res.status(500).json({ error: "Database error" });
   }
-
-  // Local fallback
-  const localData = readUsersData();
-  const users = localData.users || [];
-  const user = users.find((u: any) => u.email === cleanEmail);
-
-  if (!user) {
-    return res.status(404).json({ error: "User not found. Please register first." });
-  }
-
-  const valid = await bcrypt.compare(password, user.password);
-  if (!valid) {
-    return res.status(401).json({ error: "Invalid password" });
-  }
-
-  const token = jwt.sign({ email: cleanEmail, name: user.name }, JWT_SECRET, { expiresIn: "7d" });
-  return res.json({ success: true, user: { name: user.name, email: cleanEmail }, token });
 });
 
 // --- VITE DEV OR PRODUCTION STATICS HANDLER ---
 async function startServer() {
+  await initDB();
+  await seedMoviesIfEmpty();
+
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
       server: { middlewareMode: true },

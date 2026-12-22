@@ -246,6 +246,7 @@ export default function App() {
           onSignInClick={() => setShowAuthModal(true)}
           onMyBookingsClick={() => setShowMyBookingsModal(true)}
           onAdminClick={() => setShowAdminModal(true)}
+          onLogoClick={handleLobbyReturn}
         />
 
         <AnimatePresence mode="wait">

@@ -204,36 +204,20 @@
       "createdAt": "2026-08-27T16:19:39.554Z"
     },
     {
-      "ticketId": "CPN-658056",
-      "movieId": "m8",
-      "movieTitle": "Insidious: Out of the Further",
+      "ticketId": "CPN-335397",
+      "movieId": "m4",
+      "movieTitle": "Spider-Man: Brand New Day",
       "hall": "QFX Chhaya Center, Thamel",
-      "slot": "01:30 PM",
+      "slot": "08:00 PM",
       "seats": [
-        "G6",
-        "G7"
+        "H10",
+        "H11"
       ],
       "totalPrice": 2260,
       "paymentMethod": "esewa",
-      "userEmail": "dilasha@gmail.com",
-      "userName": "Dilasha Deshar",
-      "createdAt": "2026-09-03T03:52:39.074Z"
-    },
-    {
-      "ticketId": "CPN-748881",
-      "movieId": "m2",
-      "movieTitle": "MASTERNI",
-      "hall": "QFX Chhaya Center, Thamel",
-      "slot": "10:00 AM",
-      "seats": [
-        "E6",
-        "E7"
-      ],
-      "totalPrice": 1582,
-      "paymentMethod": "card",
-      "userEmail": "dilasha@gmail.com",
-      "userName": "Dilasha Deshar",
-      "createdAt": "2026-09-03T03:57:01.169Z"
+      "userEmail": "admin@cinepremium.com",
+      "userName": "Administrator",
+      "createdAt": "2026-09-09T02:38:09.878Z"
     }
   ],
   "occupied_seats": {
@@ -273,13 +257,11 @@
       "H7",
       "H8",
       "H6",
-      "H5",
-      "E6",
-      "E7"
+      "H5"
     ],
-    "QFX_Chhaya_Center_Thamel_m8_01:30_PM": [
-      "G6",
-      "G7"
+    "QFX_Chhaya_Center_Thamel_m4_08:00_PM": [
+      "H10",
+      "H11"
     ]
   },
   "movies": [
@@ -343,7 +325,7 @@
       "duration": 125,
       "language": "English (2D / Dolby Atmos)",
       "image": "https://image.tmdb.org/t/p/w780/fYXqpgPmHMphSF2W30GbTeJVIa5.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/b9q9VmbXDvJmTziRqkwdEmFdwhr.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/b9q9VmbXDvJmTziRqkwdEmFdwhclar.jpg",
       "description": "Directed by David Robert Mitchell starring Anne Hathaway and Ewan McGregor, where an entire 1982 suburban neighborhood is mysteriously transported back into the prehistoric age of dinosaurs.",
       "gradient": "from-emerald-600/30 to-slate-950/90",
       "trailer": "3oB9AxspVow"
